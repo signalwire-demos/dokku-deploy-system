@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-09T20:27:39Z",
+  "last_updated": "2026-12-09T21:39:35Z",
   "apps": [
     {
       "name": "afterhours",
@@ -203,6 +203,21 @@
         "uptime_seconds": 0,
         "response_time_ms": 305,
         "last_check": "2026-02-23T19:57:11Z"
+      }
+    },
+    {
+      "name": "coffee-shop",
+      "status": "failure",
+      "environment": "production",
+      "url": "https://coffee-shop.signalwire.io",
+      "last_deploy": "2026-12-09T21:39:35Z",
+      "last_deploy_by": "Len-PGH",
+      "commit_sha": "8bd2ec7b4ed1d336ca3a2cc81ae7d5c6df6dcd5d",
+      "uptime": {
+        "status": "healthy",
+        "uptime_seconds": 0,
+        "response_time_ms": 134,
+        "last_check": "2026-12-09T21:39:35Z"
       }
     }
   ]

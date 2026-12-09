@@ -303,7 +303,6 @@ jobs:
           echo ""
 
           # Process each pending schedule
-          UPDATED=false
           jq -c '.schedules[] | select(.status == "pending")' "$SCHEDULES_FILE" | while read -r schedule; do
             SCHEDULE_ID=$(echo "$schedule" | jq -r '.id')
             REPO=$(echo "$schedule" | jq -r '.repo')
@@ -347,7 +346,6 @@ jobs:
                    "$SCHEDULES_FILE" > tmp.json && mv tmp.json "$SCHEDULES_FILE"
               fi
 
-              UPDATED=true
               echo ""
             fi
           done

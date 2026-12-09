@@ -542,8 +542,6 @@ jobs:
       - name: Enable SSL
         timeout-minutes: 2
         run: |
-          DOMAIN="${{ env.APP_NAME }}.${{ vars.BASE_DOMAIN }}"
-
           # Enable SSL - must be done before health check
           # Note: letsencrypt:active outputs "true"/"false" - check output, not exit code
           SSL_STATUS=$(ssh dokku letsencrypt:active ${{ env.APP_NAME }} 2>/dev/null || echo "false")

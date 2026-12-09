@@ -454,7 +454,7 @@ jobs:
           UNHEALTHY_APPS=""
 
           # Create health results JSON for dashboard
-          echo '{"timestamp":"'$(date -u +%Y-%m-%dT%H:%M:%SZ)'","results":[' > /tmp/health_results.json
+          echo '{"timestamp":"'"$(date -u +%Y-%m-%dT%H:%M:%SZ)"'","results":[' > /tmp/health_results.json
           FIRST_RESULT=true
 
           for APP in $APPS; do
@@ -844,7 +844,6 @@ jobs:
         run: |
           [ -z "$SLACK_WEBHOOK_URL" ] && exit 0
 
-          STATUS="${{ steps.cleanup.outputs.status }}"
           DRY_RUN="${{ github.event.inputs.dry_run || 'false' }}"
 
           if [ "${{ job.status }}" == "success" ]; then
@@ -876,7 +875,6 @@ jobs:
         run: |
           [ -z "$DISCORD_WEBHOOK_URL" ] && exit 0
 
-          STATUS="${{ steps.cleanup.outputs.status }}"
           DRY_RUN="${{ github.event.inputs.dry_run || 'false' }}"
 
           if [ "${{ job.status }}" == "success" ]; then

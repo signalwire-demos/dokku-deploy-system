@@ -1,6 +1,33 @@
 {
   "entries": [
     {
+      "id": "audit-1796854397-d41d0a",
+      "timestamp": "2026-12-09T22:13:17Z",
+      "action": "preview",
+      "app_name": "chess-pr-1",
+      "environment": "preview",
+      "status": "success",
+      "actor": "Len-PGH",
+      "repository": "signalwire-demos/chess",
+      "commit": {
+        "sha": "9a802cf",
+        "sha_full": "9a802cfd514dcc59c8324e06b690842fd4368dbd",
+        "message": ""
+      },
+      "duration": "",
+      "url": "",
+      "note": "",
+      "workflow": {
+        "run_id": "48417250322",
+        "run_url": "https://github.com/signalwire-demos/chess/actions/runs/48417250322"
+      },
+      "metadata": {
+        "pr_number": "1",
+        "pr_author": "Len-PGH",
+        "repo": "signalwire-demos/chess"
+      }
+    },
+    {
       "id": "audit-1796853499-a2f5c2",
       "timestamp": "2026-12-09T21:58:19Z",
       "action": "deploy",
@@ -8519,8 +8546,8 @@
     }
   ],
   "stats": {
-    "total_deploys": 327,
-    "successful": 231,
+    "total_deploys": 328,
+    "successful": 232,
     "failed": 96
   }
 }

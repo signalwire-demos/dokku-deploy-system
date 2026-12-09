@@ -331,12 +331,15 @@ jobs:
           [ -z "$DISCORD_WEBHOOK_URL" ] && exit 0
 
           ALERTS="${{ needs.collect.outputs.alerts }}"
+          # Discord may be public: post how many alerts fired, not which apps
+          # or their metrics. The details go to Slack.
+          COUNT=$(printf '%s' "$ALERTS" | grep -o '\\n' | wc -l)
 
           curl -s -H "Content-Type: application/json" \
             -d "{
               \"embeds\": [{
                 \"title\": \"⚠️ Performance Alerts\",
-                \"description\": \"$ALERTS\",
+                \"description\": \"$COUNT alert(s). Details are in Slack.\",
                 \"color\": 16776960,
                 \"timestamp\": \"$(date -u +%Y-%m-%dT%H:%M:%SZ)\"
               }]

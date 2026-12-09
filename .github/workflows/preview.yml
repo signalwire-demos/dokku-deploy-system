@@ -926,8 +926,8 @@ jobs:
             TITLE="❌ Preview Failed"
           fi
 
-          DOMAIN="${{ env.APP_NAME }}.${BASE_DOMAIN}"
-
+          # Discord may be public: the preview URL (no login, org credentials)
+          # goes to Slack only.
           curl -H "Content-Type: application/json" \
             -d "{
               \"embeds\": [{
@@ -936,8 +936,7 @@ jobs:
                 \"fields\": [
                   {\"name\": \"App\", \"value\": \"${{ env.APP_NAME }}\", \"inline\": true},
                   {\"name\": \"PR\", \"value\": \"[#${{ env.PR_NUMBER }}](https://github.com/${{ env.TARGET_REPO }}/pull/${{ env.PR_NUMBER }})\", \"inline\": true},
-                  {\"name\": \"Actor\", \"value\": \"${{ github.actor }}\", \"inline\": true},
-                  {\"name\": \"URL\", \"value\": \"https://$DOMAIN\", \"inline\": false}
+                  {\"name\": \"Actor\", \"value\": \"${{ github.actor }}\", \"inline\": true}
                 ],
                 \"footer\": {\"text\": \"Preview Environment\"},
                 \"timestamp\": \"$(date -u +%Y-%m-%dT%H:%M:%SZ)\"

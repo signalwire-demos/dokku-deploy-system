@@ -212,8 +212,8 @@ jobs:
             COLOR=16776960
             TITLE="🔒 App Locked: ${{ inputs.app_name }}"
             DESC="Deployments are now blocked"
+            # The free-text reason goes to Slack only; Discord may be public.
             FIELDS="[
-              {\"name\": \"Reason\", \"value\": \"${{ inputs.reason }}\", \"inline\": false},
               {\"name\": \"Locked by\", \"value\": \"${{ github.actor }}\", \"inline\": true}
             ]"
           else

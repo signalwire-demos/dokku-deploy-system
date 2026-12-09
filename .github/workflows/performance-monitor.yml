@@ -112,7 +112,7 @@ jobs:
             TOTAL=0
 
             # Make requests and collect timing
-            for i in $(seq 1 $NUM_REQUESTS); do
+            for _ in $(seq 1 $NUM_REQUESTS); do
               RESULT=$(curl -s -o /dev/null -w "%{http_code},%{time_total}" \
                 --max-time 10 "${URL}/health" 2>/dev/null || echo "000,10.0")
 

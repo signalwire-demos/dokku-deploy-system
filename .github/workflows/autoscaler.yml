@@ -237,7 +237,7 @@ jobs:
           ssh dokku ps:scale $APP web=$NEW
 
           ssh dokku config:set --no-restart $APP \
-            LAST_SCALE_TIME=$(date +%s) \
+            LAST_SCALE_TIME="$(date +%s)" \
             LAST_SCALE_ACTION=scale-up-manual
 
           echo "✅ Scaled up to $NEW instances"
@@ -259,7 +259,7 @@ jobs:
           ssh dokku ps:scale $APP web=$NEW
 
           ssh dokku config:set --no-restart $APP \
-            LAST_SCALE_TIME=$(date +%s) \
+            LAST_SCALE_TIME="$(date +%s)" \
             LAST_SCALE_ACTION=scale-down-manual
 
           echo "✅ Scaled down to $NEW instances"
@@ -282,7 +282,7 @@ jobs:
           ssh dokku ps:scale $APP web=$NEW
 
           ssh dokku config:set --no-restart $APP \
-            LAST_SCALE_TIME=$(date +%s) \
+            LAST_SCALE_TIME="$(date +%s)" \
             LAST_SCALE_ACTION=set-manual
 
           echo "✅ Set to $NEW instances"
@@ -320,9 +320,10 @@ jobs:
           # Check cooldown
           if [ -n "$LAST_SCALE" ] && [ "$LAST_SCALE" != "0" ]; then
             ELAPSED=$((NOW - LAST_SCALE))
-            ELAPSED_MIN=$((ELAPSED / 60))
 
-            if [ "$LAST_ACTION" == *"up"* ]; then
+            # [[ ]], not [ ]: [ ] compares against the literal text *up*, so the
+            # scale-up cooldown never applied.
+            if [[ "$LAST_ACTION" == *"up"* ]]; then
               COOLDOWN=$((COOLDOWN_UP * 60))
             else
               COOLDOWN=$((COOLDOWN_DOWN * 60))
@@ -444,7 +445,7 @@ jobs:
                     echo "Scaling $APP: $CURRENT → $TARGET"
                     ssh -i ~/.ssh/deploy_key dokku@${{ secrets.DOKKU_HOST }} ps:scale $APP web=$TARGET
                     ssh -i ~/.ssh/deploy_key dokku@${{ secrets.DOKKU_HOST }} config:set --no-restart $APP \
-                      LAST_SCALE_TIME=$(date +%s) \
+                      LAST_SCALE_TIME="$(date +%s)" \
                       LAST_SCALE_ACTION=scheduled
                     echo "✅ Scheduled scaling applied"
                   else

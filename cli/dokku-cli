@@ -24,6 +24,8 @@ set -e
 # Load config from file if exists
 CONFIG_FILE="${HOME}/.dokku-cli"
 if [ -f "$CONFIG_FILE" ]; then
+    # The user's own config file; its path is only known at runtime.
+    # shellcheck source=/dev/null
     source "$CONFIG_FILE"
 fi
 
@@ -120,18 +122,21 @@ get_app_preview() {
     echo ""
 
     # Status
-    local status=$(dokku_ssh ps:report "$app" 2>/dev/null | grep -E "running|stopped" | head -1 || echo "unknown")
+    local status
+    status=$(dokku_ssh ps:report "$app" 2>/dev/null | grep -E "running|stopped" | head -1 || echo "unknown") || true
     echo -e "${BOLD}Status:${NC} $status"
 
     # URL
     echo -e "${BOLD}URL:${NC} https://$app.$BASE_DOMAIN"
 
     # Last deploy (from GIT_REV)
-    local git_rev=$(dokku_ssh config:get "$app" GIT_REV 2>/dev/null | head -c 7)
+    local git_rev
+    git_rev=$(dokku_ssh config:get "$app" GIT_REV 2>/dev/null | head -c 7) || true
     [ -n "$git_rev" ] && echo -e "${BOLD}Commit:${NC} $git_rev"
 
     # Resources
-    local resources=$(dokku_ssh resource:report "$app" 2>/dev/null | grep -E "memory|cpu" | head -2)
+    local resources
+    resources=$(dokku_ssh resource:report "$app" 2>/dev/null | grep -E "memory|cpu" | head -2) || true
     if [ -n "$resources" ]; then
         echo ""
         echo -e "${BOLD}Resources:${NC}"
@@ -139,9 +144,11 @@ get_app_preview() {
     fi
 
     # Lock status
-    local locked=$(dokku_ssh config:get "$app" DEPLOY_LOCKED 2>/dev/null)
+    local locked
+    locked=$(dokku_ssh config:get "$app" DEPLOY_LOCKED 2>/dev/null) || true
     if [ "$locked" == "true" ]; then
-        local reason=$(dokku_ssh config:get "$app" DEPLOY_LOCK_REASON 2>/dev/null)
+        local reason
+        reason=$(dokku_ssh config:get "$app" DEPLOY_LOCK_REASON 2>/dev/null) || true
         echo ""
         echo -e "${RED}LOCKED:${NC} $reason"
     fi
@@ -153,11 +160,13 @@ get_app_preview() {
 
 resolve_alias() {
     local name="$1"
-    local alias_var="ALIAS_$(echo "$name" | tr '[:lower:]' '[:upper:]')"
+    local alias_var
+    alias_var="ALIAS_$(echo "$name" | tr '[:lower:]' '[:upper:]')" || true
 
     # Check if alias exists in config
     if [ -f "$CONFIG_FILE" ]; then
-        local resolved=$(grep "^$alias_var=" "$CONFIG_FILE" 2>/dev/null | cut -d'=' -f2 | tr -d '"')
+        local resolved
+        resolved=$(grep "^$alias_var=" "$CONFIG_FILE" 2>/dev/null | cut -d'=' -f2 | tr -d '"') || true
         if [ -n "$resolved" ]; then
             echo "$resolved"
             return
@@ -192,7 +201,8 @@ get_app_name() {
 cmd_list() {
     if [ "$OUTPUT_FORMAT" == "json" ]; then
         # JSON output
-        local apps=$(dokku_ssh apps:list 2>/dev/null | tail -n +2)
+        local apps
+        apps=$(dokku_ssh apps:list 2>/dev/null | tail -n +2) || true
         echo '{"apps":['
         local first=true
         for app in $apps; do
@@ -210,7 +220,8 @@ cmd_list() {
 }
 
 cmd_info() {
-    local APP=$(get_app_name "$1")
+    local APP
+    APP=$(get_app_name "$1") || true
     log_header "App Info: $APP"
 
     echo -e "${BOLD}Status${NC}"
@@ -230,26 +241,30 @@ cmd_info() {
 }
 
 cmd_logs() {
-    local APP=$(get_app_name "$1")
+    local APP
+    APP=$(get_app_name "$1") || true
     local NUM="${2:---num 100}"
     log_info "Logs for $APP"
     dokku_ssh logs "$APP" $NUM
 }
 
 cmd_logs_follow() {
-    local APP=$(get_app_name "$1")
+    local APP
+    APP=$(get_app_name "$1") || true
     log_info "Following logs for $APP (Ctrl+C to stop)"
     dokku_ssh logs "$APP" -t
 }
 
 cmd_config() {
-    local APP=$(get_app_name "$1")
+    local APP
+    APP=$(get_app_name "$1") || true
     log_header "Environment Variables: $APP"
     dokku_ssh config:show "$APP"
 }
 
 cmd_config_set() {
-    local APP=$(get_app_name "$1")
+    local APP
+    APP=$(get_app_name "$1") || true
     shift
     if [ $# -eq 0 ]; then
         log_error "Usage: dokku-cli config:set [app] KEY=value [KEY2=value2 ...]"
@@ -261,7 +276,8 @@ cmd_config_set() {
 }
 
 cmd_config_unset() {
-    local APP=$(get_app_name "$1")
+    local APP
+    APP=$(get_app_name "$1") || true
     shift
     if [ $# -eq 0 ]; then
         log_error "Usage: dokku-cli config:unset [app] KEY [KEY2 ...]"
@@ -273,7 +289,8 @@ cmd_config_unset() {
 }
 
 cmd_shell() {
-    local APP=$(get_app_name "$1")
+    local APP
+    APP=$(get_app_name "$1") || true
     log_info "Opening shell for $APP..."
     # Need -t for interactive TTY
     if [ -f "$SSH_KEY" ]; then
@@ -284,7 +301,8 @@ cmd_shell() {
 }
 
 cmd_run() {
-    local APP=$(get_app_name "$1")
+    local APP
+    APP=$(get_app_name "$1") || true
     shift
     if [ $# -eq 0 ]; then
         log_error "Usage: dokku-cli run [app] <command>"
@@ -295,28 +313,32 @@ cmd_run() {
 }
 
 cmd_restart() {
-    local APP=$(get_app_name "$1")
+    local APP
+    APP=$(get_app_name "$1") || true
     log_info "Restarting $APP..."
     dokku_ssh ps:restart "$APP"
     log_success "Restarted"
 }
 
 cmd_stop() {
-    local APP=$(get_app_name "$1")
+    local APP
+    APP=$(get_app_name "$1") || true
     log_warning "Stopping $APP..."
     dokku_ssh ps:stop "$APP"
     log_success "Stopped"
 }
 
 cmd_start() {
-    local APP=$(get_app_name "$1")
+    local APP
+    APP=$(get_app_name "$1") || true
     log_info "Starting $APP..."
     dokku_ssh ps:start "$APP"
     log_success "Started"
 }
 
 cmd_scale() {
-    local APP=$(get_app_name "$1")
+    local APP
+    APP=$(get_app_name "$1") || true
     shift
     if [ $# -eq 0 ]; then
         log_header "Current Scale: $APP"
@@ -329,7 +351,8 @@ cmd_scale() {
 }
 
 cmd_deploy() {
-    local APP=$(get_app_name "$1")
+    local APP
+    APP=$(get_app_name "$1") || true
     local BRANCH="${2:-HEAD}"
 
     log_header "Deploying $APP"
@@ -368,11 +391,13 @@ cmd_deploy() {
 }
 
 cmd_rollback() {
-    local APP=$(get_app_name "$1")
+    local APP
+    APP=$(get_app_name "$1") || true
     local TARGET="$2"
 
     # Get release history
-    local HISTORY_B64=$(dokku_ssh config:get "$APP" RELEASE_HISTORY_B64 2>/dev/null)
+    local HISTORY_B64
+    HISTORY_B64=$(dokku_ssh config:get "$APP" RELEASE_HISTORY_B64 2>/dev/null) || true
 
     if [ -z "$HISTORY_B64" ]; then
         log_error "No release history found for $APP"
@@ -381,13 +406,15 @@ cmd_rollback() {
     fi
 
     # Decode history
-    local HISTORY=$(echo "$HISTORY_B64" | base64 -d 2>/dev/null)
+    local HISTORY
+    HISTORY=$(echo "$HISTORY_B64" | base64 -d 2>/dev/null) || true
     if [ -z "$HISTORY" ] || ! echo "$HISTORY" | jq . >/dev/null 2>&1; then
         log_error "Release history is corrupted"
         return 1
     fi
 
-    local RELEASE_COUNT=$(echo "$HISTORY" | jq 'length')
+    local RELEASE_COUNT
+    RELEASE_COUNT=$(echo "$HISTORY" | jq 'length') || true
 
     if [ "$RELEASE_COUNT" -lt 2 ]; then
         log_error "Not enough releases to rollback (need at least 2)"
@@ -403,8 +430,8 @@ cmd_rollback() {
         echo ""
 
         # Default to previous release (index 1)
-        local PREV_VERSION=$(echo "$HISTORY" | jq -r '.[1].version')
-        local PREV_SHA=$(echo "$HISTORY" | jq -r '.[1].short')
+        local PREV_VERSION
+        PREV_VERSION=$(echo "$HISTORY" | jq -r '.[1].version') || true
 
         read -p "Rollback to version [v$PREV_VERSION]: " TARGET
         [ -z "$TARGET" ] && TARGET="$PREV_VERSION"
@@ -463,16 +490,21 @@ cmd_rollback() {
 }
 
 cmd_releases() {
-    local APP=$(get_app_name "$1")
+    local APP
+    APP=$(get_app_name "$1") || true
     local FORMAT="${2:-table}"  # table or json
 
     log_header "Releases: $APP"
 
     # Get current release info
-    local CURRENT_VERSION=$(dokku_ssh config:get "$APP" RELEASE_VERSION 2>/dev/null)
-    local CURRENT_SHA=$(dokku_ssh config:get "$APP" RELEASE_SHA 2>/dev/null)
-    local CURRENT_TS=$(dokku_ssh config:get "$APP" RELEASE_TIMESTAMP 2>/dev/null)
-    local CURRENT_ACTOR=$(dokku_ssh config:get "$APP" RELEASE_ACTOR 2>/dev/null)
+    local CURRENT_VERSION
+    CURRENT_VERSION=$(dokku_ssh config:get "$APP" RELEASE_VERSION 2>/dev/null) || true
+    local CURRENT_SHA
+    CURRENT_SHA=$(dokku_ssh config:get "$APP" RELEASE_SHA 2>/dev/null) || true
+    local CURRENT_TS
+    CURRENT_TS=$(dokku_ssh config:get "$APP" RELEASE_TIMESTAMP 2>/dev/null) || true
+    local CURRENT_ACTOR
+    CURRENT_ACTOR=$(dokku_ssh config:get "$APP" RELEASE_ACTOR 2>/dev/null) || true
 
     if [ -z "$CURRENT_VERSION" ]; then
         echo ""
@@ -484,7 +516,8 @@ cmd_releases() {
 
         # Fall back to basic git info
         echo -e "${BOLD}Current Deployment:${NC}"
-        local git_rev=$(dokku_ssh config:get "$APP" GIT_REV 2>/dev/null)
+        local git_rev
+        git_rev=$(dokku_ssh config:get "$APP" GIT_REV 2>/dev/null) || true
         if [ -n "$git_rev" ]; then
             echo "  Commit: ${git_rev:0:7}"
         else
@@ -501,10 +534,12 @@ cmd_releases() {
     echo ""
 
     # Get release history
-    local HISTORY_B64=$(dokku_ssh config:get "$APP" RELEASE_HISTORY_B64 2>/dev/null)
+    local HISTORY_B64
+    HISTORY_B64=$(dokku_ssh config:get "$APP" RELEASE_HISTORY_B64 2>/dev/null) || true
 
     if [ -n "$HISTORY_B64" ]; then
-        local HISTORY=$(echo "$HISTORY_B64" | base64 -d 2>/dev/null)
+        local HISTORY
+        HISTORY=$(echo "$HISTORY_B64" | base64 -d 2>/dev/null) || true
 
         if [ -n "$HISTORY" ] && echo "$HISTORY" | jq . >/dev/null 2>&1; then
             if [ "$FORMAT" == "json" ]; then
@@ -544,7 +579,8 @@ cmd_create() {
 }
 
 cmd_destroy() {
-    local APP=$(get_app_name "$1")
+    local APP
+    APP=$(get_app_name "$1") || true
 
     log_warning "This will PERMANENTLY delete $APP and all its data!"
     echo ""
@@ -560,7 +596,8 @@ cmd_destroy() {
 }
 
 cmd_ssl() {
-    local APP=$(get_app_name "$1")
+    local APP
+    APP=$(get_app_name "$1") || true
     local ACTION="${2:-status}"
 
     case "$ACTION" in
@@ -582,7 +619,8 @@ cmd_ssl() {
 }
 
 cmd_domains() {
-    local APP=$(get_app_name "$1")
+    local APP
+    APP=$(get_app_name "$1") || true
     local ACTION="$2"
     shift 2 2>/dev/null || true
 
@@ -613,7 +651,8 @@ cmd_domains() {
 }
 
 cmd_db() {
-    local APP=$(get_app_name "$1")
+    local APP
+    APP=$(get_app_name "$1") || true
     local ACTION="${2:-info}"
     local SERVICE="${3:-postgres}"
 
@@ -631,7 +670,8 @@ cmd_db() {
             dokku_ssh "$SERVICE:connect" "$DB_NAME"
             ;;
         backup)
-            local BACKUP_FILE="${APP}-$(date +%Y%m%d_%H%M%S).dump"
+            local BACKUP_FILE
+            BACKUP_FILE="${APP}-$(date +%Y%m%d_%H%M%S).dump" || true
             log_info "Backing up $SERVICE database: $DB_NAME"
             log_info "Saving to: $BACKUP_FILE"
             dokku_ssh "$SERVICE:export" "$DB_NAME" > "$BACKUP_FILE"
@@ -713,7 +753,8 @@ cmd_db() {
 }
 
 cmd_lock() {
-    local APP=$(get_app_name "$1")
+    local APP
+    APP=$(get_app_name "$1") || true
     local REASON="${2:-Manual lock via CLI}"
 
     # Check if already locked
@@ -740,7 +781,8 @@ cmd_lock() {
 }
 
 cmd_unlock() {
-    local APP=$(get_app_name "$1")
+    local APP
+    APP=$(get_app_name "$1") || true
 
     # Check if locked
     LOCKED=$(dokku_ssh config:get "$APP" DEPLOY_LOCKED 2>/dev/null || echo "false")
@@ -765,7 +807,8 @@ cmd_unlock() {
 }
 
 cmd_lock_status() {
-    local APP=$(get_app_name "$1")
+    local APP
+    APP=$(get_app_name "$1") || true
 
     LOCKED=$(dokku_ssh config:get "$APP" DEPLOY_LOCKED 2>/dev/null || echo "false")
 
@@ -874,7 +917,8 @@ cmd_doctor() {
     fi
 
     # Test connection and get version
-    local dokku_version=$(dokku_ssh version 2>/dev/null)
+    local dokku_version
+    dokku_version=$(dokku_ssh version 2>/dev/null) || true
     if [ -n "$dokku_version" ]; then
         echo -e "  Connection: ${GREEN}✓${NC} Connected"
         echo -e "  Dokku Version: $dokku_version"
@@ -891,7 +935,8 @@ cmd_doctor() {
     echo ""
 
     # Check each plugin
-    local plugins=$(dokku_ssh plugin:list 2>/dev/null)
+    local plugins
+    plugins=$(dokku_ssh plugin:list 2>/dev/null) || true
 
     # Core features (always available)
     echo "  Core (built-in):"
@@ -973,7 +1018,6 @@ cmd_doctor() {
     echo ""
 
     # Summary
-    local missing_required=0
     local missing_recommended=0
 
     if ! echo "$plugins" | grep -q "letsencrypt"; then
@@ -1052,11 +1096,14 @@ cmd_alias() {
         list)
             log_header "App Aliases"
             if [ -f "$CONFIG_FILE" ]; then
-                local aliases=$(grep "^ALIAS_" "$CONFIG_FILE" 2>/dev/null)
+                local aliases
+                aliases=$(grep "^ALIAS_" "$CONFIG_FILE" 2>/dev/null) || true
                 if [ -n "$aliases" ]; then
                     echo "$aliases" | while read line; do
-                        local name=$(echo "$line" | cut -d'=' -f1 | sed 's/ALIAS_//' | tr '[:upper:]' '[:lower:]')
-                        local app=$(echo "$line" | cut -d'=' -f2 | tr -d '"')
+                        local name
+                        name=$(echo "$line" | cut -d'=' -f1 | sed 's/ALIAS_//' | tr '[:upper:]' '[:lower:]') || true
+                        local app
+                        app=$(echo "$line" | cut -d'=' -f2 | tr -d '"') || true
                         echo "  $name -> $app"
                     done
                 else
@@ -1073,7 +1120,8 @@ cmd_alias() {
                 log_error "Usage: dokku-cli alias add <name> <app>"
                 exit 1
             fi
-            local alias_var="ALIAS_$(echo "$ALIAS_NAME" | tr '[:lower:]' '[:upper:]')"
+            local alias_var
+            alias_var="ALIAS_$(echo "$ALIAS_NAME" | tr '[:lower:]' '[:upper:]')" || true
 
             # Remove existing alias if present
             if [ -f "$CONFIG_FILE" ]; then
@@ -1091,7 +1139,8 @@ cmd_alias() {
                 log_error "Usage: dokku-cli alias remove <name>"
                 exit 1
             fi
-            local alias_var="ALIAS_$(echo "$ALIAS_NAME" | tr '[:lower:]' '[:upper:]')"
+            local alias_var
+            alias_var="ALIAS_$(echo "$ALIAS_NAME" | tr '[:lower:]' '[:upper:]')" || true
 
             if [ -f "$CONFIG_FILE" ]; then
                 if grep -q "^$alias_var=" "$CONFIG_FILE"; then
@@ -1119,7 +1168,8 @@ cmd_alias() {
 cmd_pick() {
     check_fzf
 
-    local apps=$(dokku_ssh apps:list 2>/dev/null | tail -n +2)
+    local apps
+    apps=$(dokku_ssh apps:list 2>/dev/null | tail -n +2) || true
 
     if [ -z "$apps" ]; then
         log_error "No apps found"
@@ -1127,7 +1177,8 @@ cmd_pick() {
     fi
 
     # Create a temp script for preview (fzf runs in subshell)
-    local preview_script=$(mktemp)
+    local preview_script
+    preview_script=$(mktemp) || true
     cat > "$preview_script" << 'PREVIEW_EOF'
 #!/bin/bash
 APP="$1"
@@ -1168,13 +1219,14 @@ fi
 PREVIEW_EOF
     chmod +x "$preview_script"
 
-    local selected=$(echo "$apps" | fzf \
+    local selected
+    selected=$(echo "$apps" | fzf \
         --header="Select an app (ESC to quit)" \
         --preview="$preview_script {}" \
         --preview-window=right:50%:wrap \
         --height=100% \
         --border \
-        --prompt="App > ")
+        --prompt="App > ") || true
 
     rm -f "$preview_script"
 
@@ -1222,11 +1274,12 @@ select_branch() {
         return 1
     fi
 
-    local branches=$(git branch -a 2>/dev/null | \
+    local branches
+    branches=$(git branch -a 2>/dev/null | \
         sed 's/^[* ]*//' | \
         sed 's/remotes\/origin\///' | \
         grep -v "HEAD" | \
-        sort -u)
+        sort -u) || true
 
     echo "$branches" | fzf \
         --header="Select branch to deploy" \
@@ -1457,7 +1510,8 @@ cmd_interactive() {
                     cmd_shell "$app"
                     ;;
                 "Deploy (from branch)")
-                    local branch=$(select_branch)
+                    local branch
+                    branch=$(select_branch) || true
                     if [ -n "$branch" ]; then
                         cmd_deploy "$app" "$branch"
                         press_enter

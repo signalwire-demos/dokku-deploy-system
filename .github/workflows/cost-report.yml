@@ -305,9 +305,10 @@ jobs:
         id: markdown
         run: |
           PERIOD="${{ inputs.period || 'weekly' }}"
-          TOTAL_COST="${{ needs.collect.outputs.total_cost }}"
 
-          cat << 'EOF' > /tmp/report.md
+          # Unquoted so the period and date are filled in; quoted, the report
+          # printed "$PERIOD" and "$(date ...)" literally.
+          cat << EOF > /tmp/report.md
           # Resource Usage & Cost Report
 
           **Period:** $PERIOD

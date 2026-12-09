@@ -317,10 +317,8 @@ jobs:
         id: check
         run: |
           CRITICAL="${{ steps.scan.outputs.critical }}"
-          HIGH="${{ steps.scan.outputs.high }}"
 
           # Check for ignore file
-          IGNORE_CRITICAL=false
           if [ -f ".dokku/security-ignore.yml" ] || [ -f ".trivyignore" ]; then
             echo "Security ignore file found - some vulnerabilities may be whitelisted"
           fi

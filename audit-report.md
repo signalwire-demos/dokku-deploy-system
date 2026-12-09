@@ -6,15 +6,16 @@ Generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)
 
 | Metric | Value |
 |--------|-------|
-| Total Deployments | 331 |
-| Successful | 235 |
+| Total Deployments | 332 |
+| Successful | 236 |
 | Failed | 96 |
-| Success Rate | 70.9% |
+| Success Rate | 71.0% |
 
 ## Recent Activity (Last 50)
 
 | Time | Action | App | Environment | Status | Actor |
 |------|--------|-----|-------------|--------|-------|
+| 2026-12-09T23:27:12Z | preview | coffee-shop-pr-4 | preview | success | Len-PGH |
 | 2026-12-09T23:08:41Z | deploy | blackjack | production | success | Len-PGH |
 | 2026-12-09T22:41:47Z | deploy | chess | production | success | Len-PGH |
 | 2026-12-09T22:16:33Z | deploy | chess | production | success | Len-PGH |
@@ -64,7 +65,6 @@ Generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)
 | 2026-11-17T20:21:10Z | deploy | santa | production | success | Len-PGH |
 | 2026-11-17T20:18:30Z | cleanup | santa-pr-4 | preview | success | Len-PGH |
 | 2026-11-17T20:10:07Z | preview | santa-pr-4 | preview | success | Len-PGH |
-| 2026-11-17T17:09:06Z | deploy | santa | production | success | Len-PGH |
 
 ---
 

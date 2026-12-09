@@ -78,6 +78,9 @@ jobs:
           sudo mv actionlint /usr/local/bin/
 
       - name: Lint GitHub Actions workflows
+        env:
+          # Same level as the ShellCheck job; info/style notes are not failures.
+          SHELLCHECK_OPTS: --severity=warning
         run: |
           echo "Validating workflow syntax..."
           actionlint -color .github/workflows/*.yml
@@ -85,7 +88,10 @@ jobs:
       - name: Check for common issues
         run: |
           echo "Checking for hardcoded secrets..."
-          if grep -r "password\s*=" .github/workflows/ --include="*.yml" | grep -v '\${{' | grep -v 'description'; then
+          # [$][{][{] matches a literal dollar-brace-brace. Writing that sequence
+          # out, even escaped, makes GitHub parse it as an expression and reject
+          # the whole workflow file.
+          if grep -r "password\s*=" .github/workflows/ --include="*.yml" | grep -v '[$][{][{]' | grep -v 'description'; then
             echo "::warning::Found potential hardcoded passwords"
           fi
 

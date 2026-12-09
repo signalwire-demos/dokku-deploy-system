@@ -110,6 +110,10 @@ jobs:
         id: info
         env:
           GH_TOKEN: ${{ secrets.GH_ORG_TOKEN || github.token }}
+          # A branch name is chosen by the PR author, so it is passed in as
+          # data rather than pasted into the script, where shell syntax in
+          # the name would run.
+          PR_HEAD_REF: ${{ github.event.pull_request.head.ref }}
         run: |
           # Check if this is a manual trigger (workflow_dispatch)
           if [ "${{ github.event_name }}" == "workflow_dispatch" ]; then
@@ -129,7 +133,7 @@ jobs:
             PR_NUMBER="${{ github.event.pull_request.number }}"
             PR_AUTHOR="${{ github.event.pull_request.user.login }}"
             HEAD_SHA="${{ github.event.pull_request.head.sha }}"
-            HEAD_REF="${{ github.event.pull_request.head.ref }}"
+            HEAD_REF="$PR_HEAD_REF"
             BASE_APP_NAME="${{ github.event.repository.name }}"
           fi
 

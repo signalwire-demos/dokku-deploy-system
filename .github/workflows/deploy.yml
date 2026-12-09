@@ -63,6 +63,11 @@ on:
         required: false
       PAGERDUTY_ROUTING_KEY:
         required: false
+      # Read by the Slack notification (Space and Project fields).
+      SIGNALWIRE_SPACE_NAME:
+        required: false
+      SIGNALWIRE_PROJECT_ID:
+        required: false
 
 env:
   BASE_APP_NAME: ${{ github.event.repository.name }}

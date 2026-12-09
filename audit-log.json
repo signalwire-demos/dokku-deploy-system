@@ -1,6 +1,29 @@
 {
   "entries": [
     {
+      "id": "audit-1796856107-c68ee0",
+      "timestamp": "2026-12-09T22:41:47Z",
+      "action": "deploy",
+      "app_name": "chess",
+      "environment": "production",
+      "status": "success",
+      "actor": "Len-PGH",
+      "repository": "signalwire-demos/chess",
+      "commit": {
+        "sha": "d1aed19",
+        "sha_full": "d1aed194045280c1862bf393a524f6d96f510505",
+        "message": "Merge pull request #1 from signalwire-demos/dokku-deploy"
+      },
+      "duration": "1m 4s",
+      "url": "https://chess.signalwire.io",
+      "note": "",
+      "workflow": {
+        "run_id": "48422584059",
+        "run_url": "https://github.com/signalwire-demos/chess/actions/runs/48422584059"
+      },
+      "metadata": {}
+    },
+    {
       "id": "audit-1796854593-ed4bce",
       "timestamp": "2026-12-09T22:16:33Z",
       "action": "deploy",
@@ -8595,8 +8618,8 @@
     }
   ],
   "stats": {
-    "total_deploys": 329,
-    "successful": 233,
+    "total_deploys": 330,
+    "successful": 234,
     "failed": 96
   }
 }

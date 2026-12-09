@@ -627,8 +627,9 @@ jobs:
 
           if [ -f ".dokku/config.yml" ]; then
             # Install yq if not already installed
-            which yq || sudo wget -qO /usr/local/bin/yq https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64
-            sudo chmod +x /usr/local/bin/yq
+            # chmod only what was just downloaded: the runner may already ship yq
+            # elsewhere, and chmod on a path that was never written fails the step.
+            command -v yq >/dev/null || { sudo wget -qO /usr/local/bin/yq https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64 && sudo chmod +x /usr/local/bin/yq; }
 
             ENV="${{ env.ENVIRONMENT }}"
 
@@ -714,8 +715,7 @@ jobs:
           fi
 
           # Install yq if not already available
-          which yq || sudo wget -qO /usr/local/bin/yq https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64
-          sudo chmod +x /usr/local/bin/yq
+          command -v yq >/dev/null || { sudo wget -qO /usr/local/bin/yq https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64 && sudo chmod +x /usr/local/bin/yq; }
 
           # Get environment-specific tasks or fall back to global tasks
           ENV="${{ env.ENVIRONMENT }}"
@@ -1114,6 +1114,7 @@ jobs:
       - name: Notify Slack
         env:
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          SPACE_NAME: ${{ secrets.SIGNALWIRE_SPACE_NAME || vars.SIGNALWIRE_SPACE_NAME || 'not set' }}
         run: |
           [ -z "$SLACK_WEBHOOK_URL" ] && exit 0
           if [ "${{ needs.deploy.result }}" == "success" ]; then
@@ -1150,6 +1151,7 @@ jobs:
                   {\"title\": \"Files Changed\", \"value\": \"$FILES_CHANGED\", \"short\": true},
                   {\"title\": \"Version\", \"value\": \"$VERSION_STR\", \"short\": true},
                   {\"title\": \"Actor\", \"value\": \"${{ github.actor }}\", \"short\": true},
+                  {\"title\": \"Space\", \"value\": \"$SPACE_NAME\", \"short\": true},
                   {\"title\": \"Commit\", \"value\": \"$COMMIT_MSG\", \"short\": false},
                   {\"title\": \"URL\", \"value\": \"https://${{ env.DOMAIN }}\", \"short\": false}
                 ],
@@ -1161,6 +1163,7 @@ jobs:
       - name: Notify Discord
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          SPACE_NAME: ${{ secrets.SIGNALWIRE_SPACE_NAME || vars.SIGNALWIRE_SPACE_NAME || 'not set' }}
         run: |
           [ -z "$DISCORD_WEBHOOK_URL" ] && exit 0
           if [ "${{ needs.deploy.result }}" == "success" ]; then
@@ -1180,6 +1183,7 @@ jobs:
                   {\"name\": \"App\", \"value\": \"${{ env.APP_NAME }}\", \"inline\": true},
                   {\"name\": \"Environment\", \"value\": \"${{ env.ENVIRONMENT }}\", \"inline\": true},
                   {\"name\": \"Branch\", \"value\": \"${{ github.ref_name }}\", \"inline\": true},
+                  {\"name\": \"Space\", \"value\": \"$SPACE_NAME\", \"inline\": true},
                   {\"name\": \"URL\", \"value\": \"https://${{ env.DOMAIN }}\", \"inline\": false}
                 ],
                 \"footer\": {\"text\": \"Deployed by ${{ github.actor }}\"},

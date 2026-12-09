@@ -56,6 +56,11 @@ on:
     secrets:
       GH_ORG_TOKEN:
         required: true
+      # Used only by the sync-from-dokku action.
+      DOKKU_HOST:
+        required: false
+      DOKKU_SSH_PRIVATE_KEY:
+        required: false
 
   workflow_dispatch:
     inputs:

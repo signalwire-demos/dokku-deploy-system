@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-09T21:58:24Z",
+  "last_updated": "2026-12-09T22:16:39Z",
   "apps": [
     {
       "name": "afterhours",
@@ -218,6 +218,21 @@
         "uptime_seconds": 0,
         "response_time_ms": 229,
         "last_check": "2026-12-09T21:58:24Z"
+      }
+    },
+    {
+      "name": "chess",
+      "status": "success",
+      "environment": "production",
+      "url": "https://chess.signalwire.io",
+      "last_deploy": "2026-12-09T22:16:39Z",
+      "last_deploy_by": "Len-PGH",
+      "commit_sha": "d1aed194045280c1862bf393a524f6d96f510505",
+      "uptime": {
+        "status": "healthy",
+        "uptime_seconds": 0,
+        "response_time_ms": 182,
+        "last_check": "2026-12-09T22:16:39Z"
       }
     }
   ]

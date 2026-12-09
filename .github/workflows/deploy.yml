@@ -1165,8 +1165,6 @@ jobs:
       - name: Notify Discord
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-          SPACE_NAME: ${{ secrets.SIGNALWIRE_SPACE_NAME || vars.SIGNALWIRE_SPACE_NAME || 'not set' }}
-          PROJECT_ID: ${{ secrets.SIGNALWIRE_PROJECT_ID || vars.SIGNALWIRE_PROJECT_ID || 'not set' }}
         run: |
           [ -z "$DISCORD_WEBHOOK_URL" ] && exit 0
           if [ "${{ needs.deploy.result }}" == "success" ]; then
@@ -1186,8 +1184,6 @@ jobs:
                   {\"name\": \"App\", \"value\": \"${{ env.APP_NAME }}\", \"inline\": true},
                   {\"name\": \"Environment\", \"value\": \"${{ env.ENVIRONMENT }}\", \"inline\": true},
                   {\"name\": \"Branch\", \"value\": \"${{ github.ref_name }}\", \"inline\": true},
-                  {\"name\": \"Space\", \"value\": \"$SPACE_NAME\", \"inline\": true},
-                  {\"name\": \"Project\", \"value\": \"$PROJECT_ID\", \"inline\": true},
                   {\"name\": \"URL\", \"value\": \"https://${{ env.DOMAIN }}\", \"inline\": false}
                 ],
                 \"footer\": {\"text\": \"Deployed by ${{ github.actor }}\"},

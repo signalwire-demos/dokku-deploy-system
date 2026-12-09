@@ -570,7 +570,6 @@ jobs:
 
           HEALTHY="${{ steps.check.outputs.healthy }}"
           UNHEALTHY="${{ steps.check.outputs.unhealthy }}"
-          UNHEALTHY_APPS="${{ steps.check.outputs.unhealthy_apps }}"
 
           if [ "${{ job.status }}" == "success" ]; then
             COLOR=3066993
@@ -580,14 +579,9 @@ jobs:
             TITLE="❤️ Health Check: $UNHEALTHY app(s) unhealthy"
           fi
 
-          # Build fields JSON
-          FIELDS="[{\"name\": \"Healthy\", \"value\": \"$HEALTHY\", \"inline\": true}, {\"name\": \"Unhealthy\", \"value\": \"$UNHEALTHY\", \"inline\": true}"
-
-          if [ -n "$UNHEALTHY_APPS" ]; then
-            FIELDS="$FIELDS, {\"name\": \"Unhealthy Apps\", \"value\": \"$UNHEALTHY_APPS\", \"inline\": false}"
-          fi
-
-          FIELDS="$FIELDS]"
+          # Counts only: Discord may be public, so which apps are down goes to
+          # Slack only.
+          FIELDS="[{\"name\": \"Healthy\", \"value\": \"$HEALTHY\", \"inline\": true}, {\"name\": \"Unhealthy\", \"value\": \"$UNHEALTHY\", \"inline\": true}]"
 
           curl -H "Content-Type: application/json" \
             -d "{

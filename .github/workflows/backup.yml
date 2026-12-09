@@ -313,8 +313,7 @@ jobs:
                 \"color\": $COLOR,
                 \"fields\": [
                   {\"name\": \"App\", \"value\": \"${{ inputs.app_name || 'all' }}\", \"inline\": true},
-                  {\"name\": \"Service\", \"value\": \"${{ inputs.service }}\", \"inline\": true},
-                  {\"name\": \"Reason\", \"value\": \"${{ inputs.reason }}\", \"inline\": false}
+                  {\"name\": \"Service\", \"value\": \"${{ inputs.service }}\", \"inline\": true}
                 ],
                 \"footer\": {\"text\": \"Backup Workflow\"},
                 \"timestamp\": \"$(date -u +%Y-%m-%dT%H:%M:%SZ)\"

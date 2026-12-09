@@ -1,6 +1,29 @@
 {
   "entries": [
     {
+      "id": "audit-1796853499-a2f5c2",
+      "timestamp": "2026-12-09T21:58:19Z",
+      "action": "deploy",
+      "app_name": "coffee-shop",
+      "environment": "production",
+      "status": "success",
+      "actor": "Len-PGH",
+      "repository": "signalwire-demos/coffee-shop",
+      "commit": {
+        "sha": "b630a55",
+        "sha_full": "b630a55bd2d1d24e0544dab90abdbd36a8f2572a",
+        "message": "Merge pull request #3 from signalwire-demos/dokku-deploy"
+      },
+      "duration": "1m 16s",
+      "url": "https://coffee-shop.signalwire.io",
+      "note": "",
+      "workflow": {
+        "run_id": "48414675478",
+        "run_url": "https://github.com/signalwire-demos/coffee-shop/actions/runs/48414675478"
+      },
+      "metadata": {}
+    },
+    {
       "id": "audit-1796853403-d39b66",
       "timestamp": "2026-12-09T21:56:43Z",
       "action": "cleanup",
@@ -8496,8 +8519,8 @@
     }
   ],
   "stats": {
-    "total_deploys": 326,
-    "successful": 230,
+    "total_deploys": 327,
+    "successful": 231,
     "failed": 96
   }
 }

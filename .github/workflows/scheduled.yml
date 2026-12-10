@@ -51,6 +51,10 @@ on:
 
 env:
   GH_ORG: signalwire-demos
+  # Apps deployed from a repo with a different name. Without this, orphan
+  # cleanup destroys the app because no repo matches its name. Keep in step
+  # with REPO_OVERRIDES in sdk-drift.yml.
+  APP_REPO_OVERRIDES: 'marketing-demos=ai-recipes'
 
 jobs:
   # ═══════════════════════════════════════════════════════════════════════════
@@ -135,6 +139,11 @@ jobs:
             else
               # Regular app - extract base name (remove -staging, -dev suffixes)
               BASE_APP=$(echo "$APP" | sed 's/-staging$//' | sed 's/-dev$//')
+
+              # An app deployed from a differently named repo
+              for PAIR in $APP_REPO_OVERRIDES; do
+                [ "${PAIR%%=*}" = "$BASE_APP" ] && BASE_APP="${PAIR#*=}"
+              done
 
               # Check if repo exists in the org
               if ! gh repo view "${{ env.GH_ORG }}/${BASE_APP}" --json name >/dev/null 2>&1; then

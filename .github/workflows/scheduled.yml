@@ -467,8 +467,10 @@ jobs:
           FIRST_RESULT=true
 
           for APP in $APPS; do
-            # Get app domain
-            DOMAIN=$(ssh dokku domains:report "$APP" --domains-app-vhosts 2>/dev/null | head -1)
+            # Get app domain (vhosts come space-separated on one line; prefer *.signalwire.io)
+            VHOSTS=$(ssh dokku domains:report "$APP" --domains-app-vhosts 2>/dev/null)
+            DOMAIN=$(echo "$VHOSTS" | tr ' ' '\n' | grep -m1 '\.signalwire\.io$' || true)
+            [ -z "$DOMAIN" ] && DOMAIN=$(echo "$VHOSTS" | awk '{print $1}')
 
             if [ -z "$DOMAIN" ]; then
               echo "⚠️  $APP: No domain configured"
@@ -509,7 +511,7 @@ jobs:
             else
               echo "," >> /tmp/health_results.json
             fi
-            echo "{\"app\":\"$APP\",\"status\":\"$STATUS\",\"http_code\":$HTTP_STATUS,\"response_ms\":$RESPONSE_TIME_MS,\"url\":\"https://$DOMAIN\"}" >> /tmp/health_results.json
+            echo "{\"app\":\"$APP\",\"status\":\"$STATUS\",\"http_code\":$((10#${HTTP_STATUS:-0})),\"response_ms\":$RESPONSE_TIME_MS,\"url\":\"https://$DOMAIN\"}" >> /tmp/health_results.json
           done
 
           echo ']}' >> /tmp/health_results.json

@@ -1,12 +1,12 @@
 {
-  "last_updated": "2026-12-10T02:04:56Z",
+  "last_updated": "2026-12-10T14:03:48Z",
   "apps": [
     {
       "name": "afterhours",
       "base_app": "afterhours",
       "environment": "production",
       "repo": "signalwire-demos/afterhours",
-      "status": "success",
+      "status": "running",
       "url": "https://afterhours.signalwire.io",
       "last_deploy": "2026-12-10T00:33:40Z",
       "last_deploy_by": "briankwest",
@@ -23,7 +23,7 @@
       "base_app": "blackjack",
       "environment": "production",
       "repo": "signalwire-demos/blackjack",
-      "status": "success",
+      "status": "running",
       "url": "https://blackjack.signalwire.io",
       "last_deploy": "2026-12-10T00:53:37Z",
       "last_deploy_by": "briankwest",
@@ -40,7 +40,7 @@
       "base_app": "bobbystable",
       "environment": "production",
       "repo": "signalwire-demos/bobbystable",
-      "status": "success",
+      "status": "running",
       "url": "https://bobbystable.signalwire.io",
       "last_deploy": "2026-12-10T01:03:00Z",
       "last_deploy_by": "briankwest",
@@ -57,7 +57,7 @@
       "base_app": "cabby",
       "environment": "production",
       "repo": null,
-      "status": "success",
+      "status": "running",
       "url": "https://cabby.signalwire.io",
       "last_deploy": "2026-12-10T01:11:25Z",
       "last_deploy_by": "briankwest",
@@ -70,11 +70,28 @@
       }
     },
     {
+      "name": "chess",
+      "base_app": "chess",
+      "environment": "production",
+      "repo": null,
+      "status": "running",
+      "url": "https://chess.signalwire.io",
+      "last_deploy": "2026-12-09T22:41:51Z",
+      "last_deploy_by": "Len-PGH",
+      "commit_sha": "d1aed194045280c1862bf393a524f6d96f510505",
+      "uptime": {
+        "status": "healthy",
+        "uptime_seconds": 0,
+        "response_time_ms": 306,
+        "last_check": "2026-12-09T22:41:51Z"
+      }
+    },
+    {
       "name": "cinebot",
       "base_app": "cinebot",
       "environment": "production",
       "repo": "signalwire-demos/cinebot",
-      "status": "success",
+      "status": "running",
       "url": "https://cinebot.signalwire.io",
       "last_deploy": "2026-12-10T01:19:59Z",
       "last_deploy_by": "briankwest",
@@ -87,11 +104,28 @@
       }
     },
     {
+      "name": "coffee-shop",
+      "base_app": "coffee-shop",
+      "environment": "production",
+      "repo": null,
+      "status": "running",
+      "url": "https://coffee-shop.signalwire.io",
+      "last_deploy": "2026-12-09T23:50:23Z",
+      "last_deploy_by": "Len-PGH",
+      "commit_sha": "4ec9916022f85c30f47cdef30b3c45ab4a64479f",
+      "uptime": {
+        "status": "healthy",
+        "uptime_seconds": 0,
+        "response_time_ms": 225,
+        "last_check": "2026-12-09T23:50:23Z"
+      }
+    },
+    {
       "name": "example",
       "base_app": "example",
       "environment": "production",
       "repo": "signalwire-demos/example",
-      "status": "success",
+      "status": "running",
       "url": "https://example.signalwire.io",
       "last_deploy": "2026-12-10T01:28:33Z",
       "last_deploy_by": "briankwest",
@@ -108,7 +142,7 @@
       "base_app": "goair",
       "environment": "production",
       "repo": null,
-      "status": "success",
+      "status": "running",
       "url": "https://goair.signalwire.io",
       "last_deploy": "2026-12-10T01:37:08Z",
       "last_deploy_by": "briankwest",
@@ -125,7 +159,7 @@
       "base_app": "holyguacamole",
       "environment": "production",
       "repo": "signalwire-demos/holyguacamole",
-      "status": "success",
+      "status": "running",
       "url": "https://holyguacamole.signalwire.io",
       "last_deploy": "2026-12-10T01:47:00Z",
       "last_deploy_by": "briankwest",
@@ -136,6 +170,18 @@
         "response_time_ms": 336,
         "last_check": "2026-12-10T01:47:00Z"
       }
+    },
+    {
+      "name": "marketing-demos",
+      "base_app": "marketing-demos",
+      "environment": "production",
+      "repo": null,
+      "status": "running",
+      "url": null,
+      "last_deploy": null,
+      "last_deploy_by": null,
+      "commit_sha": null,
+      "uptime": null
     },
     {
       "name": "postpromptviewer",
@@ -159,7 +205,7 @@
       "base_app": "santa",
       "environment": "production",
       "repo": "signalwire-demos/santa",
-      "status": "success",
+      "status": "running",
       "url": "https://santa.signalwire.io",
       "last_deploy": "2026-12-10T01:56:17Z",
       "last_deploy_by": "briankwest",
@@ -176,7 +222,7 @@
       "base_app": "techtarot",
       "environment": "production",
       "repo": "signalwire-demos/techtarot",
-      "status": "failure",
+      "status": "running",
       "url": "https://techtarot.signalwire.io",
       "last_deploy": "2026-12-10T02:04:56Z",
       "last_deploy_by": "briankwest",
@@ -203,36 +249,6 @@
         "uptime_seconds": 0,
         "response_time_ms": 305,
         "last_check": "2026-02-23T19:57:11Z"
-      }
-    },
-    {
-      "name": "coffee-shop",
-      "status": "success",
-      "environment": "production",
-      "url": "https://coffee-shop.signalwire.io",
-      "last_deploy": "2026-12-09T23:50:23Z",
-      "last_deploy_by": "Len-PGH",
-      "commit_sha": "4ec9916022f85c30f47cdef30b3c45ab4a64479f",
-      "uptime": {
-        "status": "healthy",
-        "uptime_seconds": 0,
-        "response_time_ms": 225,
-        "last_check": "2026-12-09T23:50:23Z"
-      }
-    },
-    {
-      "name": "chess",
-      "status": "success",
-      "environment": "production",
-      "url": "https://chess.signalwire.io",
-      "last_deploy": "2026-12-09T22:41:51Z",
-      "last_deploy_by": "Len-PGH",
-      "commit_sha": "d1aed194045280c1862bf393a524f6d96f510505",
-      "uptime": {
-        "status": "healthy",
-        "uptime_seconds": 0,
-        "response_time_ms": 306,
-        "last_check": "2026-12-09T22:41:51Z"
       }
     }
   ]

@@ -6,7 +6,8 @@
 #   1. Read the signalwire-sdk version installed in its running container.
 #   2. Compare it with the latest release on PyPI.
 #   3. Redeploy each app that is behind, ONE AT A TIME (concurrent builds on
-#      the Dokku host fail each other), then read the version again.
+#      the Dokku host fail each other), pausing STAGGER_SECONDS between
+#      redeploys, then read the version again.
 #   4. Post a summary to Slack.
 #
 # A redeploy goes through the app's own Deploy workflow when GH_ORG_TOKEN may
@@ -25,7 +26,7 @@ name: SDK Drift
 
 on:
   schedule:
-    - cron: '0 8 * * *'  # 08:00 UTC daily, clear of the 02:00 and 06:00 maintenance runs
+    - cron: '0 5 * * *'  # 05:00 UTC = midnight EST (1 AM during EDT)
   workflow_dispatch:
     inputs:
       dry_run:
@@ -48,12 +49,14 @@ env:
   PACKAGE: signalwire-sdk
   # Production apps whose repo is not named after the app.
   REPO_OVERRIDES: 'marketing-demos=ai-recipes'
+  # Pause after each redeploy so builds don't stack up on the host.
+  STAGGER_SECONDS: '300'
 
 jobs:
   drift:
     name: Check and fix SDK drift
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 330
 
     steps:
       - name: Setup SSH connection
@@ -94,20 +97,29 @@ jobs:
           fi
           echo "Latest ${PACKAGE} on PyPI: $LATEST (dry run: $DRY_RUN)"
 
-          # The installed version, read inside the running web container. No
-          # spaces in the Python: Dokku re-splits the SSH command on whitespace.
+          # The installed version, read inside the running web container with
+          # `pip show`. The command carries no quotes on purpose: Dokku's SSH
+          # command handling strips them, which broke a `python -c` probe.
           # Several interpreter names, because buildpack and Dockerfile images
           # put Python in different places.
           installed_version() {
-            local app=$1 py out
+            local app=$1 py out err="" missing=0
             for py in python python3 /app/.heroku/python/bin/python; do
-              out=$(timeout 60 ssh dokku enter "$app" web "$py" -c \
-                "print(__import__('importlib.metadata').metadata.version('${PACKAGE}'))" 2>/dev/null | tr -d '\r' | tail -1) || true
+              out=$(timeout 60 ssh dokku enter "$app" web "$py" -m pip show "$PACKAGE" \
+                2>/tmp/probe.err < /dev/null | tr -d '\r' | sed -n 's/^Version: *//p' | head -1) || true
               if [[ "$out" =~ ^[0-9]+(\.[0-9]+)+([a-z0-9.+-]*)?$ ]]; then
                 echo "$out"
                 return 0
               fi
+              # pip's own answer for a missing package: not an SDK app.
+              grep -q 'not found: ' /tmp/probe.err && return 2
+              # This interpreter doesn't exist in the container.
+              grep -qiE 'no such file|executable file not found|exec: .*not found' /tmp/probe.err && missing=$((missing + 1))
+              err=$(tr -d '\r' < /tmp/probe.err | grep -v '^$' | tail -1 | cut -c1-160)
             done
+            # No Python interpreter at all: not a Python app.
+            [ "$missing" -eq 3 ] && return 2
+            echo "  no version read for $app${err:+ (last error: $err)}" >&2
             return 1
           }
 
@@ -161,6 +173,8 @@ jobs:
           UPGRADED=0
           STILL=0
           FAILED=0
+          UNREADABLE=0
+          REDEPLOYS=0
 
           for APP in $APPS; do
             # Production apps only: previews, staging and dev follow their branches.
@@ -168,10 +182,17 @@ jobs:
               *-pr-[0-9]*|*-staging|*-dev) continue ;;
             esac
 
-            if ! BEFORE=$(installed_version "$APP"); then
-              echo "$APP: no ${PACKAGE} found (not a Python SDK app, or not running)"
-              continue
-            fi
+            # `&& RC=0 || RC=$?` keeps a non-zero status from ending the
+            # script (steps run with bash -e).
+            BEFORE=$(installed_version "$APP") && RC=0 || RC=$?
+            case $RC in
+              0) ;;
+              2) echo "$APP: ${PACKAGE} not installed (or no Python), skipped"; continue ;;
+              *) # Never skip silently: a broken probe must not look like "all current".
+                 UNREADABLE=$((UNREADABLE + 1))
+                 ROWS="$ROWS$APP|?|-|version unreadable, not redeployed\n"
+                 continue ;;
+            esac
 
             if ! is_behind "$BEFORE" "$LATEST"; then
               echo "$APP: $BEFORE (current)"
@@ -186,6 +207,12 @@ jobs:
               ROWS="$ROWS$APP|$BEFORE|-|behind (dry run)\n"
               continue
             fi
+
+            if [ "$REDEPLOYS" -gt 0 ]; then
+              echo "  waiting ${STAGGER_SECONDS}s before the next redeploy"
+              sleep "$STAGGER_SECONDS"
+            fi
+            REDEPLOYS=$((REDEPLOYS + 1))
 
             REPO=$(repo_for "$APP")
             HOW="deploy workflow"
@@ -224,6 +251,7 @@ jobs:
             echo "upgraded=$UPGRADED"
             echo "still=$STILL"
             echo "failed=$FAILED"
+            echo "unreadable=$UNREADABLE"
             echo "dry_run=$DRY_RUN"
           } >> "$GITHUB_OUTPUT"
 
@@ -236,12 +264,16 @@ jobs:
           UPGRADED: ${{ steps.drift.outputs.upgraded }}
           STILL: ${{ steps.drift.outputs.still }}
           FAILED: ${{ steps.drift.outputs.failed }}
+          UNREADABLE: ${{ steps.drift.outputs.unreadable }}
           DRY_RUN: ${{ steps.drift.outputs.dry_run }}
         run: |
           [ -z "$SLACK_WEBHOOK_URL" ] && exit 0
           [ -f /tmp/drift_rows.txt ] || exit 0
 
-          if [ "$BEHIND" = "0" ]; then
+          if [ "$UNREADABLE" != "0" ]; then
+            TITLE="⚠️ SDK drift: could not read the version of $UNREADABLE app(s); $BEHIND behind $LATEST"
+            COLOR="danger"
+          elif [ "$BEHIND" = "0" ]; then
             TITLE="✅ SDK drift: every app is on signalwire-sdk $LATEST"
             COLOR="good"
           elif [ "$DRY_RUN" = "true" ]; then

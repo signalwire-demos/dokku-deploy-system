@@ -1,6 +1,29 @@
 {
   "entries": [
     {
+      "id": "audit-1796922272-babb33",
+      "timestamp": "2026-12-10T17:04:32Z",
+      "action": "deploy",
+      "app_name": "chess",
+      "environment": "production",
+      "status": "success",
+      "actor": "Len-PGH",
+      "repository": "signalwire-demos/chess",
+      "commit": {
+        "sha": "2ef7834",
+        "sha_full": "2ef7834b05b1293e4ed925787f8cc83489d1d10d",
+        "message": "Resolve spoken moves against the legal move list instead of rebuilding notation"
+      },
+      "duration": "1m 53s",
+      "url": "https://chess.signalwire.io",
+      "note": "",
+      "workflow": {
+        "run_id": "48600110141",
+        "run_url": "https://github.com/signalwire-demos/chess/actions/runs/48600110141"
+      },
+      "metadata": {}
+    },
+    {
       "id": "audit-1796868292-4366a4",
       "timestamp": "2026-12-10T02:04:52Z",
       "action": "deploy",
@@ -8993,8 +9016,8 @@
     }
   ],
   "stats": {
-    "total_deploys": 345,
-    "successful": 248,
+    "total_deploys": 346,
+    "successful": 249,
     "failed": 97
   }
 }

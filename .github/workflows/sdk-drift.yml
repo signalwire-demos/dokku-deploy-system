@@ -113,13 +113,14 @@ jobs:
               fi
               # pip's own answer for a missing package: not an SDK app.
               grep -q 'not found: ' /tmp/probe.err && return 2
-              # This interpreter doesn't exist in the container.
-              grep -qiE 'no such file|executable file not found|exec: .*not found' /tmp/probe.err && missing=$((missing + 1))
-              err=$(tr -d '\r' < /tmp/probe.err | grep -v '^$' | tail -1 | cut -c1-160)
+              # This interpreter doesn't exist, or is a system Python without
+              # pip (a non-Python app's base image), so no SDK can be here.
+              grep -qiE 'no such file|command not found|executable file not found|no module named pip' /tmp/probe.err && missing=$((missing + 1))
+              err="$err [$py: $(tr -d '\r' < /tmp/probe.err | grep -v '^$' | tail -1 | cut -c1-120)]"
             done
-            # No Python interpreter at all: not a Python app.
+            # No usable Python anywhere: not a Python app.
             [ "$missing" -eq 3 ] && return 2
-            echo "  no version read for $app${err:+ (last error: $err)}" >&2
+            echo "  no version read for $app:$err" >&2
             return 1
           }
 

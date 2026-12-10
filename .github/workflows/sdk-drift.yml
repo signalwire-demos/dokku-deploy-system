@@ -1,0 +1,263 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# sdk-drift.yml - Keep deployed apps on the latest signalwire-sdk
+# ═══════════════════════════════════════════════════════════════════════════════
+#
+# Nightly, for every production app on Dokku:
+#   1. Read the signalwire-sdk version installed in its running container.
+#   2. Compare it with the latest release on PyPI.
+#   3. Redeploy each app that is behind, ONE AT A TIME (concurrent builds on
+#      the Dokku host fail each other), then read the version again.
+#   4. Post a summary to Slack.
+#
+# A redeploy goes through the app's own Deploy workflow when GH_ORG_TOKEN may
+# start it, so it gets the usual deploy notification, release history and
+# rollback detection. Otherwise it falls back to `dokku ps:rebuild`.
+#
+# A redeploy does not always upgrade: an app that pins the SDK, or whose build
+# reuses cached packages, stays behind. That is reported as "still behind",
+# never as fixed.
+#
+# Manual runs default to dry run (report only).
+#
+# ═══════════════════════════════════════════════════════════════════════════════
+
+name: SDK Drift
+
+on:
+  schedule:
+    - cron: '0 8 * * *'  # 08:00 UTC daily, clear of the 02:00 and 06:00 maintenance runs
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Report only, redeploy nothing'
+        type: boolean
+        default: true
+      apps:
+        description: 'Only these apps (space-separated); empty = all production apps'
+        type: string
+        default: ''
+
+concurrency:
+  group: sdk-drift
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  PACKAGE: signalwire-sdk
+  # Production apps whose repo is not named after the app.
+  REPO_OVERRIDES: 'marketing-demos=ai-recipes'
+
+jobs:
+  drift:
+    name: Check and fix SDK drift
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+
+    steps:
+      - name: Setup SSH connection
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+
+          echo "${{ secrets.DOKKU_SSH_PRIVATE_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+
+          ssh-keyscan -H ${{ secrets.DOKKU_HOST }} >> ~/.ssh/known_hosts 2>/dev/null
+
+          cat >> ~/.ssh/config << EOF
+          Host dokku
+            HostName ${{ secrets.DOKKU_HOST }}
+            User dokku
+            IdentityFile ~/.ssh/deploy_key
+            StrictHostKeyChecking no
+          EOF
+          chmod 600 ~/.ssh/config
+
+          ssh dokku version
+
+      - name: Check and redeploy
+        id: drift
+        env:
+          GH_TOKEN: ${{ secrets.GH_ORG_TOKEN }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
+          ONLY_APPS: ${{ inputs.apps }}
+          ORG: ${{ github.repository_owner }}
+        run: |
+          set -uo pipefail
+
+          LATEST=$(curl -fsS "https://pypi.org/pypi/${PACKAGE}/json" | jq -r '.info.version')
+          if [ -z "$LATEST" ] || [ "$LATEST" = "null" ]; then
+            echo "::error::Could not read the latest ${PACKAGE} version from PyPI"
+            exit 1
+          fi
+          echo "Latest ${PACKAGE} on PyPI: $LATEST (dry run: $DRY_RUN)"
+
+          # The installed version, read inside the running web container. No
+          # spaces in the Python: Dokku re-splits the SSH command on whitespace.
+          # Several interpreter names, because buildpack and Dockerfile images
+          # put Python in different places.
+          installed_version() {
+            local app=$1 py out
+            for py in python python3 /app/.heroku/python/bin/python; do
+              out=$(timeout 60 ssh dokku enter "$app" web "$py" -c \
+                "print(__import__('importlib.metadata').metadata.version('${PACKAGE}'))" 2>/dev/null | tr -d '\r' | tail -1) || true
+              if [[ "$out" =~ ^[0-9]+(\.[0-9]+)+([a-z0-9.+-]*)?$ ]]; then
+                echo "$out"
+                return 0
+              fi
+            done
+            return 1
+          }
+
+          is_behind() {  # true when $1 sorts before $2
+            [ "$1" != "$2" ] && [ "$(printf '%s\n%s\n' "$1" "$2" | sort -V | head -1)" = "$1" ]
+          }
+
+          repo_for() {
+            local app=$1 pair
+            for pair in $REPO_OVERRIDES; do
+              [ "${pair%%=*}" = "$app" ] && { echo "${pair#*=}"; return; }
+            done
+            echo "$app"
+          }
+
+          # Redeploy through the repo's Deploy workflow and wait for it.
+          # Returns 1 when the workflow could not be started.
+          redeploy_via_github() {
+            local repo=$1 started run_id=""
+            started=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+            gh workflow run deploy.yml -R "$ORG/$repo" --ref main >/dev/null 2>&1 || return 1
+            for _ in $(seq 1 30); do
+              sleep 10
+              run_id=$(gh run list -R "$ORG/$repo" --workflow deploy.yml --event workflow_dispatch \
+                --limit 5 --json databaseId,createdAt \
+                --jq "[.[] | select(.createdAt >= \"$started\")][0].databaseId // empty" 2>/dev/null) || true
+              [ -n "$run_id" ] && break
+            done
+            if [ -z "$run_id" ]; then
+              echo "  started, but the run was not found; waiting 10 minutes instead"
+              sleep 600
+              return 0
+            fi
+            echo "  following run $run_id"
+            timeout 2400 gh run watch "$run_id" -R "$ORG/$repo" --interval 30 >/dev/null 2>&1 || true
+            return 0
+          }
+
+          redeploy_via_dokku() {
+            local app=$1
+            # Clear cached build packages so a floored SDK can upgrade.
+            ssh dokku repo:purge-cache "$app" >/dev/null 2>&1 || true
+            timeout 2400 ssh dokku ps:rebuild "$app"
+          }
+
+          APPS=$(ssh dokku apps:list 2>/dev/null | tail -n +2)
+          [ -n "$ONLY_APPS" ] && APPS="$ONLY_APPS"
+
+          ROWS=""
+          BEHIND=0
+          UPGRADED=0
+          STILL=0
+          FAILED=0
+
+          for APP in $APPS; do
+            # Production apps only: previews, staging and dev follow their branches.
+            case "$APP" in
+              *-pr-[0-9]*|*-staging|*-dev) continue ;;
+            esac
+
+            if ! BEFORE=$(installed_version "$APP"); then
+              echo "$APP: no ${PACKAGE} found (not a Python SDK app, or not running)"
+              continue
+            fi
+
+            if ! is_behind "$BEFORE" "$LATEST"; then
+              echo "$APP: $BEFORE (current)"
+              ROWS="$ROWS$APP|$BEFORE|$BEFORE|current\n"
+              continue
+            fi
+
+            BEHIND=$((BEHIND + 1))
+            echo "$APP: $BEFORE, behind $LATEST"
+
+            if [ "$DRY_RUN" = "true" ]; then
+              ROWS="$ROWS$APP|$BEFORE|-|behind (dry run)\n"
+              continue
+            fi
+
+            REPO=$(repo_for "$APP")
+            HOW="deploy workflow"
+            if ! redeploy_via_github "$REPO"; then
+              HOW="dokku rebuild"
+              echo "  could not start $REPO's Deploy workflow; rebuilding on Dokku"
+              redeploy_via_dokku "$APP" > /tmp/rebuild.log 2>&1 || true
+            fi
+
+            if AFTER=$(installed_version "$APP"); then
+              if is_behind "$AFTER" "$LATEST"; then
+                STILL=$((STILL + 1))
+                ROWS="$ROWS$APP|$BEFORE|$AFTER|still behind after $HOW (pinned or cached)\n"
+              else
+                UPGRADED=$((UPGRADED + 1))
+                ROWS="$ROWS$APP|$BEFORE|$AFTER|upgraded via $HOW\n"
+              fi
+            else
+              FAILED=$((FAILED + 1))
+              ROWS="$ROWS$APP|$BEFORE|?|not readable after $HOW, check the app\n"
+            fi
+          done
+
+          {
+            echo "## ${PACKAGE} drift (latest $LATEST)"
+            echo ""
+            echo "| App | Before | After | Result |"
+            echo "|---|---|---|---|"
+            printf "%b" "$ROWS" | sed '/^$/d' | awk -F'|' '{print "| "$1" | "$2" | "$3" | "$4" |"}'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          printf "%b" "$ROWS" | sed '/^$/d' > /tmp/drift_rows.txt
+          {
+            echo "latest=$LATEST"
+            echo "behind=$BEHIND"
+            echo "upgraded=$UPGRADED"
+            echo "still=$STILL"
+            echo "failed=$FAILED"
+            echo "dry_run=$DRY_RUN"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Notify Slack
+        if: always() && steps.drift.outputs.latest != ''
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          LATEST: ${{ steps.drift.outputs.latest }}
+          BEHIND: ${{ steps.drift.outputs.behind }}
+          UPGRADED: ${{ steps.drift.outputs.upgraded }}
+          STILL: ${{ steps.drift.outputs.still }}
+          FAILED: ${{ steps.drift.outputs.failed }}
+          DRY_RUN: ${{ steps.drift.outputs.dry_run }}
+        run: |
+          [ -z "$SLACK_WEBHOOK_URL" ] && exit 0
+          [ -f /tmp/drift_rows.txt ] || exit 0
+
+          if [ "$BEHIND" = "0" ]; then
+            TITLE="✅ SDK drift: every app is on signalwire-sdk $LATEST"
+            COLOR="good"
+          elif [ "$DRY_RUN" = "true" ]; then
+            TITLE="🔍 SDK drift (dry run): $BEHIND app(s) behind $LATEST"
+            COLOR="warning"
+          elif [ "$STILL" = "0" ] && [ "$FAILED" = "0" ]; then
+            TITLE="⬆️ SDK drift: upgraded $UPGRADED app(s) to $LATEST"
+            COLOR="good"
+          else
+            TITLE="⚠️ SDK drift: $UPGRADED upgraded, $STILL still behind, $FAILED unreadable (latest $LATEST)"
+            COLOR="danger"
+          fi
+
+          # One line per app, built with jq so app names and versions are escaped.
+          TEXT=$(awk -F'|' '{printf "%s: %s → %s, %s\n", $1, $2, $3, $4}' /tmp/drift_rows.txt)
+          RUN_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          jq -n --arg title "$TITLE" --arg color "$COLOR" --arg text "$TEXT" --arg url "$RUN_URL" \
+            '{attachments: [{color: $color, title: $title, text: $text, footer: ("<" + $url + "|View run>")}]}' \
+            | curl -s -X POST -H 'Content-type: application/json' --data @- "$SLACK_WEBHOOK_URL" || true

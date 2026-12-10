@@ -61,6 +61,7 @@ secrets: inherit
 | **cost-report.yml** | Resource usage & cost tracking | Weekly/Monthly |
 | **performance-monitor.yml** | Response time & availability metrics | Every 15 min |
 | **update-repo-list.yml** | Cache of deployable repos | Every 6 hours |
+| **sdk-drift.yml** | Finds production apps behind the latest `signalwire-sdk` and redeploys them one at a time (manual runs default to dry run) | Daily 8 AM UTC |
 
 ### Advanced Workflows (available but less commonly used)
 

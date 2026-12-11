@@ -6,15 +6,16 @@ Generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)
 
 | Metric | Value |
 |--------|-------|
-| Total Deployments | 347 |
-| Successful | 250 |
+| Total Deployments | 348 |
+| Successful | 251 |
 | Failed | 97 |
-| Success Rate | 72.0% |
+| Success Rate | 72.1% |
 
 ## Recent Activity (Last 50)
 
 | Time | Action | App | Environment | Status | Actor |
 |------|--------|-----|-------------|--------|-------|
+| 2026-12-11T20:10:15Z | deploy | chess | production | success | Len-PGH |
 | 2026-12-11T20:08:51Z | cleanup | chess-pr-2 | preview | success | Len-PGH |
 | 2026-12-11T19:51:03Z | preview | chess-pr-2 | preview | success | Len-PGH |
 | 2026-12-10T17:04:32Z | deploy | chess | production | success | Len-PGH |
@@ -64,7 +65,6 @@ Generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)
 | 2026-11-17T22:08:06Z | deploy | cinebot | production | success | Len-PGH |
 | 2026-11-17T22:07:15Z | cleanup | afterhours-pr-3 | preview | success | Len-PGH |
 | 2026-11-17T22:06:49Z | cleanup | afterhours-pr-2 | preview | success | Len-PGH |
-| 2026-11-17T22:06:38Z | deploy | afterhours | production | cancelled | Len-PGH |
 
 ---
 

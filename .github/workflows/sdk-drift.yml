@@ -49,10 +49,9 @@ env:
   PACKAGE: signalwire-sdk
   # Production apps whose repo is not named after the app.
   REPO_OVERRIDES: 'marketing-demos=ai-recipes tryit=TryIt-AI-Agent-Workshop'
-  # Apps that pin the SDK on purpose. A redeploy reinstalls the pin, so they
-  # are reported but never redeployed (tryit: a restart also ends every
-  # visitor session, mid-workshop included).
-  PINNED_APPS: 'tryit'
+  # Apps that pin the SDK on purpose (space-separated). A redeploy would
+  # reinstall the pin, so they are reported but never redeployed.
+  PINNED_APPS: ''
   # Pause after each redeploy so builds don't stack up on the host.
   STAGGER_SECONDS: '300'
 

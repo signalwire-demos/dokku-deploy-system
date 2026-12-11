@@ -54,7 +54,7 @@ env:
   # Apps deployed from a repo with a different name. Without this, orphan
   # cleanup destroys the app because no repo matches its name. Keep in step
   # with REPO_OVERRIDES in sdk-drift.yml.
-  APP_REPO_OVERRIDES: 'marketing-demos=ai-recipes'
+  APP_REPO_OVERRIDES: 'marketing-demos=ai-recipes tryit=TryIt-AI-Agent-Workshop'
 
 jobs:
   # ═══════════════════════════════════════════════════════════════════════════

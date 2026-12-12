@@ -1,6 +1,29 @@
 {
   "entries": [
     {
+      "id": "audit-1797113349-19a277",
+      "timestamp": "2026-12-12T22:09:09Z",
+      "action": "deploy",
+      "app_name": "santa",
+      "environment": "production",
+      "status": "success",
+      "actor": "briankwest",
+      "repository": "signalwire-demos/santa",
+      "commit": {
+        "sha": "decac5e",
+        "sha_full": "decac5e8ab730e277c8a97403b472e1064a8b64c",
+        "message": "Merge pull request #4 from signalwire-demos/harden-webhook-auth"
+      },
+      "duration": "2m 29s",
+      "url": "https://santa.signalwire.io",
+      "note": "",
+      "workflow": {
+        "run_id": "49032209306",
+        "run_url": "https://github.com/signalwire-demos/santa/actions/runs/49032209306"
+      },
+      "metadata": {}
+    },
+    {
       "id": "audit-1797112365-44b24b",
       "timestamp": "2026-12-12T21:52:45Z",
       "action": "deploy",
@@ -9322,8 +9345,8 @@
     }
   ],
   "stats": {
-    "total_deploys": 358,
-    "successful": 261,
+    "total_deploys": 359,
+    "successful": 262,
     "failed": 97
   }
 }

@@ -6,8 +6,8 @@ Generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)
 
 | Metric | Value |
 |--------|-------|
-| Total Deployments | 353 |
-| Successful | 256 |
+| Total Deployments | 354 |
+| Successful | 257 |
 | Failed | 97 |
 | Success Rate | 72.5% |
 
@@ -15,6 +15,7 @@ Generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)
 
 | Time | Action | App | Environment | Status | Actor |
 |------|--------|-----|-------------|--------|-------|
+| 2026-12-12T21:18:14Z | deploy | cinebot | production | success | briankwest |
 | 2026-12-12T21:09:49Z | deploy | chess | production | success | briankwest |
 | 2026-12-12T21:02:00Z | deploy | cabby | production | success | briankwest |
 | 2026-12-12T20:53:54Z | deploy | bobbystable | production | success | briankwest |
@@ -64,7 +65,6 @@ Generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)
 | 2026-11-18T03:27:15Z | preview | blackjack-pr-7 | preview | success | Len-PGH |
 | 2026-11-18T03:27:13Z | preview | techtarot-pr-1 | preview | success | Len-PGH |
 | 2026-11-18T03:17:35Z | preview | techtarot-pr-1 | preview | failure | Len-PGH |
-| 2026-11-18T03:17:31Z | preview | blackjack-pr-7 | preview | failure | Len-PGH |
 
 ---
 

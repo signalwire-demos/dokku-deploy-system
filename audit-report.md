@@ -6,15 +6,16 @@ Generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)
 
 | Metric | Value |
 |--------|-------|
-| Total Deployments | 356 |
-| Successful | 259 |
+| Total Deployments | 357 |
+| Successful | 260 |
 | Failed | 97 |
-| Success Rate | 72.7% |
+| Success Rate | 72.8% |
 
 ## Recent Activity (Last 50)
 
 | Time | Action | App | Environment | Status | Actor |
 |------|--------|-----|-------------|--------|-------|
+| 2026-12-12T21:42:58Z | deploy | goair | production | success | briankwest |
 | 2026-12-12T21:34:42Z | deploy | example | production | success | briankwest |
 | 2026-12-12T21:26:25Z | deploy | coffee-shop | production | success | briankwest |
 | 2026-12-12T21:18:14Z | deploy | cinebot | production | success | briankwest |
@@ -64,7 +65,6 @@ Generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)
 | 2026-11-18T03:45:29Z | deploy | cinebot | production | success | Len-PGH |
 | 2026-11-18T03:36:59Z | deploy | blackjack | production | success | Len-PGH |
 | 2026-11-18T03:33:29Z | cleanup | techtarot-pr-1 | preview | success | Len-PGH |
-| 2026-11-18T03:27:15Z | preview | blackjack-pr-7 | preview | success | Len-PGH |
 
 ---
 

@@ -1,6 +1,29 @@
 {
   "entries": [
     {
+      "id": "audit-1797107759-93911d",
+      "timestamp": "2026-12-12T20:35:59Z",
+      "action": "deploy",
+      "app_name": "afterhours",
+      "environment": "production",
+      "status": "success",
+      "actor": "briankwest",
+      "repository": "signalwire-demos/afterhours",
+      "commit": {
+        "sha": "b8ca8ab",
+        "sha_full": "b8ca8abff9a4708b023c39077a49c18358ad287e",
+        "message": "Bump the signalwire-sdk floor to 3.7.4"
+      },
+      "duration": "2m 1s",
+      "url": "https://afterhours.signalwire.io",
+      "note": "",
+      "workflow": {
+        "run_id": "49022908728",
+        "run_url": "https://github.com/signalwire-demos/afterhours/actions/runs/49022908728"
+      },
+      "metadata": {}
+    },
+    {
       "id": "audit-1797019815-ae20eb",
       "timestamp": "2026-12-11T20:10:15Z",
       "action": "deploy",
@@ -9092,8 +9115,8 @@
     }
   ],
   "stats": {
-    "total_deploys": 348,
-    "successful": 251,
+    "total_deploys": 349,
+    "successful": 252,
     "failed": 97
   }
 }

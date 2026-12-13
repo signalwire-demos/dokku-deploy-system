@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-06T05:12:40Z",
+  "timestamp": "2026-12-13T11:05:46Z",
   "period": "weekly",
   "hours": 168,
   "apps": [
@@ -68,6 +68,22 @@
       }
     },
     {
+      "name": "chess",
+      "environment": "production",
+      "resources": {
+        "cpu": 1,
+        "memory_gb": 0.5,
+        "storage_gb": 0,
+        "instances": 1
+      },
+      "costs": {
+        "cpu": 1.68,
+        "memory": 0.420,
+        "storage": 0,
+        "total": 2.100
+      }
+    },
+    {
       "name": "cinebot",
       "environment": "production",
       "resources": {
@@ -81,6 +97,22 @@
         "memory": 0.840,
         "storage": 0,
         "total": 4.200
+      }
+    },
+    {
+      "name": "coffee-shop",
+      "environment": "production",
+      "resources": {
+        "cpu": 1,
+        "memory_gb": 0.5,
+        "storage_gb": 0,
+        "instances": 1
+      },
+      "costs": {
+        "cpu": 1.68,
+        "memory": 0.420,
+        "storage": 0,
+        "total": 2.100
       }
     },
     {
@@ -132,6 +164,22 @@
       }
     },
     {
+      "name": "marketing-demos",
+      "environment": "production",
+      "resources": {
+        "cpu": 1,
+        "memory_gb": 0.5,
+        "storage_gb": 0,
+        "instances": 1
+      },
+      "costs": {
+        "cpu": 1.68,
+        "memory": 0.420,
+        "storage": 0,
+        "total": 2.100
+      }
+    },
+    {
       "name": "postpromptviewer",
       "environment": "production",
       "resources": {
@@ -180,6 +228,22 @@
       }
     },
     {
+      "name": "tryit",
+      "environment": "production",
+      "resources": {
+        "cpu": 1,
+        "memory_gb": 0.5,
+        "storage_gb": 0,
+        "instances": 1
+      },
+      "costs": {
+        "cpu": 1.68,
+        "memory": 0.420,
+        "storage": 0,
+        "total": 2.100
+      }
+    },
+    {
       "name": "utils",
       "environment": "production",
       "resources": {
@@ -197,10 +261,10 @@
     }
   ],
   "totals": {
-    "cpu": 20,
-    "memory_gb": 10.0,
+    "cpu": 24,
+    "memory_gb": 12.0,
     "storage_gb": 0,
-    "cost": 42.000
+    "cost": 50.400
   },
   "rates": {
     "cpu_per_hour": 0.01,

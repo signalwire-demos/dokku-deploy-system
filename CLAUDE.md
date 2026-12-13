@@ -61,7 +61,7 @@ secrets: inherit
 | **cost-report.yml** | Resource usage & cost tracking | Weekly/Monthly |
 | **performance-monitor.yml** | Response time & availability metrics | Every 15 min |
 | **update-repo-list.yml** | Cache of deployable repos | Every 6 hours |
-| **sdk-drift.yml** | Finds production apps behind the latest `signalwire-sdk` and redeploys them one at a time, 5 minutes apart (manual runs default to dry run) | Daily 5 AM UTC (midnight EST) |
+| **sdk-drift.yml** | Finds production apps behind the latest `signalwire-sdk` and redeploys them one at a time, 5 minutes apart, with a fresh package install (buildpack cache purged, Dockerfile apps built `--no-cache`); also reports when the Dokku host is behind the latest Dokku release, without upgrading it (manual runs default to dry run) | Daily 05:17 UTC (12:17 AM EST) |
 
 ### Advanced Workflows (available but less commonly used)
 

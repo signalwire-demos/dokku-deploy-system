@@ -1,6 +1,29 @@
 {
   "entries": [
     {
+      "id": "audit-1797141514-02aee1",
+      "timestamp": "2026-12-13T05:58:34Z",
+      "action": "deploy",
+      "app_name": "bobbystable",
+      "environment": "production",
+      "status": "success",
+      "actor": "briankwest",
+      "repository": "signalwire-demos/bobbystable",
+      "commit": {
+        "sha": "02338aa",
+        "sha_full": "02338aad8b98dac8ec0bfb961063c3affa41b610",
+        "message": "Merge pull request #3 from signalwire-demos/bump-signalwire-js-rc5"
+      },
+      "duration": "2m 25s",
+      "url": "https://bobbystable.signalwire.io",
+      "note": "",
+      "workflow": {
+        "run_id": "49074019794",
+        "run_url": "https://github.com/signalwire-demos/bobbystable/actions/runs/49074019794"
+      },
+      "metadata": {}
+    },
+    {
       "id": "audit-1797140983-c810fe",
       "timestamp": "2026-12-13T05:49:43Z",
       "action": "deploy",
@@ -9467,8 +9490,8 @@
     }
   ],
   "stats": {
-    "total_deploys": 363,
-    "successful": 265,
+    "total_deploys": 364,
+    "successful": 266,
     "failed": 98
   }
 }

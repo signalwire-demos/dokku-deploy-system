@@ -1,6 +1,29 @@
 {
   "entries": [
     {
+      "id": "audit-1797144063-9804e3",
+      "timestamp": "2026-12-13T06:41:03Z",
+      "action": "deploy",
+      "app_name": "goair",
+      "environment": "production",
+      "status": "success",
+      "actor": "briankwest",
+      "repository": "signalwire-demos/goair",
+      "commit": {
+        "sha": "e19f34c",
+        "sha_full": "e19f34c6e33c7b99236baf14c2f1fd0daedb5732",
+        "message": "Merge pull request #1 from Len-PGH/migrate/signalwire-sdk-v4"
+      },
+      "duration": "2m 12s",
+      "url": "https://goair.signalwire.io",
+      "note": "",
+      "workflow": {
+        "run_id": "49077633344",
+        "run_url": "https://github.com/signalwire-demos/goair/actions/runs/49077633344"
+      },
+      "metadata": {}
+    },
+    {
       "id": "audit-1797143546-4ae3fe",
       "timestamp": "2026-12-13T06:32:26Z",
       "action": "deploy",
@@ -9582,8 +9605,8 @@
     }
   ],
   "stats": {
-    "total_deploys": 368,
-    "successful": 270,
+    "total_deploys": 369,
+    "successful": 271,
     "failed": 98
   }
 }

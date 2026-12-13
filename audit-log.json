@@ -1,6 +1,29 @@
 {
   "entries": [
     {
+      "id": "audit-1797143020-0f8cd8",
+      "timestamp": "2026-12-13T06:23:40Z",
+      "action": "deploy",
+      "app_name": "cinebot",
+      "environment": "production",
+      "status": "success",
+      "actor": "briankwest",
+      "repository": "signalwire-demos/cinebot",
+      "commit": {
+        "sha": "ab6911e",
+        "sha_full": "ab6911e70f1ae4d3c869d319988c360b94c3b218",
+        "message": "Update the browser SDK to 4.0.0-rc.5 (#10)"
+      },
+      "duration": "1m 59s",
+      "url": "https://cinebot.signalwire.io",
+      "note": "",
+      "workflow": {
+        "run_id": "49076174482",
+        "run_url": "https://github.com/signalwire-demos/cinebot/actions/runs/49076174482"
+      },
+      "metadata": {}
+    },
+    {
       "id": "audit-1797142509-ee70e4",
       "timestamp": "2026-12-13T06:15:09Z",
       "action": "deploy",
@@ -9536,8 +9559,8 @@
     }
   ],
   "stats": {
-    "total_deploys": 366,
-    "successful": 268,
+    "total_deploys": 367,
+    "successful": 269,
     "failed": 98
   }
 }

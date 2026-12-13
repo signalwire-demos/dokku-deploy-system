@@ -1,6 +1,29 @@
 {
   "entries": [
     {
+      "id": "audit-1797143546-4ae3fe",
+      "timestamp": "2026-12-13T06:32:26Z",
+      "action": "deploy",
+      "app_name": "example",
+      "environment": "production",
+      "status": "success",
+      "actor": "briankwest",
+      "repository": "signalwire-demos/example",
+      "commit": {
+        "sha": "beb1ef0",
+        "sha_full": "beb1ef0a01c10fe8a7e639f9dc855b90a98ad117",
+        "message": "Update the browser SDK to 4.0.0-rc.5 (#3)"
+      },
+      "duration": "2m 10s",
+      "url": "https://example.signalwire.io",
+      "note": "",
+      "workflow": {
+        "run_id": "49076894655",
+        "run_url": "https://github.com/signalwire-demos/example/actions/runs/49076894655"
+      },
+      "metadata": {}
+    },
+    {
       "id": "audit-1797143020-0f8cd8",
       "timestamp": "2026-12-13T06:23:40Z",
       "action": "deploy",
@@ -9559,8 +9582,8 @@
     }
   ],
   "stats": {
-    "total_deploys": 367,
-    "successful": 269,
+    "total_deploys": 368,
+    "successful": 270,
     "failed": 98
   }
 }

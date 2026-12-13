@@ -1,6 +1,29 @@
 {
   "entries": [
     {
+      "id": "audit-1797142509-ee70e4",
+      "timestamp": "2026-12-13T06:15:09Z",
+      "action": "deploy",
+      "app_name": "chess",
+      "environment": "production",
+      "status": "success",
+      "actor": "briankwest",
+      "repository": "signalwire-demos/chess",
+      "commit": {
+        "sha": "1f7ec44",
+        "sha_full": "1f7ec44f477cfe6a46bbdb6e4c95d1a1baf72e48",
+        "message": "Merge pull request #2 from signalwire-demos/fix/spoken-moves-and-games"
+      },
+      "duration": "1m 51s",
+      "url": "https://chess.signalwire.io",
+      "note": "",
+      "workflow": {
+        "run_id": "49075462010",
+        "run_url": "https://github.com/signalwire-demos/chess/actions/runs/49075462010"
+      },
+      "metadata": {}
+    },
+    {
       "id": "audit-1797142002-340774",
       "timestamp": "2026-12-13T06:06:42Z",
       "action": "deploy",
@@ -9513,8 +9536,8 @@
     }
   ],
   "stats": {
-    "total_deploys": 365,
-    "successful": 267,
+    "total_deploys": 366,
+    "successful": 268,
     "failed": 98
   }
 }

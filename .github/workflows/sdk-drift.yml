@@ -14,9 +14,10 @@
 # start it, so it gets the usual deploy notification, release history and
 # rollback detection. Otherwise it falls back to `dokku ps:rebuild`.
 #
-# A redeploy does not always upgrade: an app that pins the SDK, or whose build
-# reuses cached packages, stays behind. That is reported as "still behind",
-# never as fixed.
+# Each redeploy installs packages afresh (buildpack cache purged, Dockerfile
+# apps built once with --no-cache): with a `>=` floor, a cached copy already
+# satisfies pip and would never upgrade. An app that pins the SDK still stays
+# behind; that is reported as "still behind", never as fixed.
 #
 # Manual runs default to dry run (report only).
 #
@@ -26,7 +27,9 @@ name: SDK Drift
 
 on:
   schedule:
-    - cron: '0 5 * * *'  # 05:00 UTC = midnight EST (1 AM during EDT)
+    # 05:17 UTC = 12:17 AM EST. Off the hour: GitHub queues :00 schedules
+    # behind everyone else's (a 05:00 run once started at 20:32).
+    - cron: '17 5 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -164,10 +167,35 @@ jobs:
 
           redeploy_via_dokku() {
             local app=$1
-            # Clear cached build packages so a floored SDK can upgrade.
-            ssh dokku repo:purge-cache "$app" >/dev/null 2>&1 || true
             timeout 2400 ssh dokku ps:rebuild "$app"
           }
+
+          # A redeploy only upgrades if the build installs packages afresh.
+          # Requirements say `signalwire-sdk>=X`, which the cached copy
+          # already satisfies, so pip leaves it alone:
+          #   - buildpack apps restore their package cache -> purge it;
+          #   - Dockerfile apps reuse the cached `pip install` layer while
+          #     requirements.txt is unchanged -> build once with --no-cache.
+          # Both apply to whichever redeploy path runs next.
+          is_dockerfile_app() {  # $1 = repo
+            gh api "repos/$ORG/$1/contents/Dockerfile?ref=main" --silent >/dev/null 2>&1
+          }
+
+          fresh_build_on() {  # $1 = app, $2 = repo
+            ssh dokku repo:purge-cache "$1" >/dev/null 2>&1 || true
+            if is_dockerfile_app "$2"; then
+              NOCACHE_APP=$1
+              ssh dokku docker-options:add "$1" build --no-cache >/dev/null 2>&1 || true
+            fi
+          }
+
+          fresh_build_off() {  # always undo --no-cache so normal deploys stay fast
+            [ -n "${NOCACHE_APP:-}" ] || return 0
+            ssh dokku docker-options:remove "$NOCACHE_APP" build --no-cache >/dev/null 2>&1 || true
+            NOCACHE_APP=""
+          }
+          NOCACHE_APP=""
+          trap fresh_build_off EXIT
 
           APPS=$(ssh dokku apps:list 2>/dev/null | tail -n +2)
           [ -n "$ONLY_APPS" ] && APPS="$ONLY_APPS"
@@ -226,11 +254,13 @@ jobs:
 
             REPO=$(repo_for "$APP")
             HOW="deploy workflow"
+            fresh_build_on "$APP" "$REPO"
             if ! redeploy_via_github "$REPO"; then
               HOW="dokku rebuild"
               echo "  could not start $REPO's Deploy workflow; rebuilding on Dokku"
               redeploy_via_dokku "$APP" > /tmp/rebuild.log 2>&1 || true
             fi
+            fresh_build_off
 
             if AFTER=$(installed_version "$APP"); then
               if is_behind "$AFTER" "$LATEST"; then
@@ -302,4 +332,68 @@ jobs:
           RUN_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           jq -n --arg title "$TITLE" --arg color "$COLOR" --arg text "$TEXT" --arg url "$RUN_URL" \
             '{attachments: [{color: $color, title: $title, text: $text, footer: ("<" + $url + "|View run>")}]}' \
+            | curl -s -X POST -H 'Content-type: application/json' --data @- "$SLACK_WEBHOOK_URL" || true
+
+  # The Dokku host itself, report only: upgrading the host is a hands-on job
+  # (an upgrade once cross-wired nginx domains), so this never touches it.
+  dokku-version:
+    name: Check Dokku version
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Setup SSH connection
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+
+          echo "${{ secrets.DOKKU_SSH_PRIVATE_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+
+          ssh-keyscan -H ${{ secrets.DOKKU_HOST }} >> ~/.ssh/known_hosts 2>/dev/null
+
+          cat >> ~/.ssh/config << EOF
+          Host dokku
+            HostName ${{ secrets.DOKKU_HOST }}
+            User dokku
+            IdentityFile ~/.ssh/deploy_key
+            StrictHostKeyChecking no
+          EOF
+          chmod 600 ~/.ssh/config
+
+      - name: Compare with the latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        run: |
+          set -uo pipefail
+          # "dokku version 0.38.34" -> 0.38.34
+          HOST=$(ssh dokku version 2>/dev/null | tr -d '\r' | sed -n 's/^dokku version *v\{0,1\}//p' | head -1)
+          LATEST=$(gh api repos/dokku/dokku/releases/latest --jq .tag_name 2>/dev/null | sed 's/^v//')
+          RELEASES_URL="https://github.com/dokku/dokku/releases"
+
+          if [ -z "$HOST" ] || [ -z "$LATEST" ]; then
+            echo "::warning::Could not compare Dokku versions (host: '${HOST:-?}', latest: '${LATEST:-?}')"
+            echo "## Dokku version: could not read (host ${HOST:-?}, latest ${LATEST:-?})" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          if [ "$HOST" = "$LATEST" ] || [ "$(printf '%s\n%s\n' "$HOST" "$LATEST" | sort -V | tail -1)" = "$HOST" ]; then
+            echo "Dokku $HOST is current"
+            echo "## Dokku version: $HOST (current)" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          echo "::warning::Dokku host is on $HOST; latest release is $LATEST"
+          {
+            echo "## Dokku version: $HOST, behind $LATEST"
+            echo ""
+            echo "Not upgraded automatically. Release notes: $RELEASES_URL"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          [ -z "$SLACK_WEBHOOK_URL" ] && exit 0
+          RUN_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          jq -n --arg title "⚠️ Dokku drift: host on $HOST, latest $LATEST" \
+                --arg text "Not upgraded automatically. Release notes: $RELEASES_URL" --arg url "$RUN_URL" \
+            '{attachments: [{color: "warning", title: $title, text: $text, footer: ("<" + $url + "|View run>")}]}' \
             | curl -s -X POST -H 'Content-type: application/json' --data @- "$SLACK_WEBHOOK_URL" || true

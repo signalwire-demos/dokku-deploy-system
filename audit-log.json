@@ -1,6 +1,29 @@
 {
   "entries": [
     {
+      "id": "audit-1797289489-cda2ad",
+      "timestamp": "2026-12-14T23:04:49Z",
+      "action": "deploy",
+      "app_name": "blackjack",
+      "environment": "production",
+      "status": "success",
+      "actor": "briankwest",
+      "repository": "signalwire-demos/blackjack",
+      "commit": {
+        "sha": "0d40a6d",
+        "sha_full": "0d40a6d04d6b2404b59a81bc23aa6681fe20dcb0",
+        "message": "Sign SWAIG function tokens with a key every replica derives the same way"
+      },
+      "duration": "2m 28s",
+      "url": "https://blackjack.signalwire.io",
+      "note": "",
+      "workflow": {
+        "run_id": "49414947609",
+        "run_url": "https://github.com/signalwire-demos/blackjack/actions/runs/49414947609"
+      },
+      "metadata": {}
+    },
+    {
       "id": "audit-1797288950-547753",
       "timestamp": "2026-12-14T22:55:50Z",
       "action": "deploy",
@@ -9697,8 +9720,8 @@
     }
   ],
   "stats": {
-    "total_deploys": 373,
-    "successful": 274,
+    "total_deploys": 374,
+    "successful": 275,
     "failed": 99
   }
 }

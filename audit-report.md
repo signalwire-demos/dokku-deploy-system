@@ -6,15 +6,16 @@ Generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)
 
 | Metric | Value |
 |--------|-------|
-| Total Deployments | 373 |
-| Successful | 274 |
+| Total Deployments | 374 |
+| Successful | 275 |
 | Failed | 99 |
-| Success Rate | 73.4% |
+| Success Rate | 73.5% |
 
 ## Recent Activity (Last 50)
 
 | Time | Action | App | Environment | Status | Actor |
 |------|--------|-----|-------------|--------|-------|
+| 2026-12-14T23:04:49Z | deploy | blackjack | production | success | briankwest |
 | 2026-12-14T22:55:50Z | deploy | afterhours | production | failure | briankwest |
 | 2026-12-13T07:15:47Z | deploy | techtarot | production | success | briankwest |
 | 2026-12-13T07:07:05Z | deploy | santa | production | success | briankwest |
@@ -64,7 +65,6 @@ Generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)
 | 2026-12-09T22:41:47Z | deploy | chess | production | success | Len-PGH |
 | 2026-12-09T22:16:33Z | deploy | chess | production | success | Len-PGH |
 | 2026-12-09T22:15:02Z | cleanup | chess-pr-1 | preview | success | Len-PGH |
-| 2026-12-09T22:13:17Z | preview | chess-pr-1 | preview | success | Len-PGH |
 
 ---
 

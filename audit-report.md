@@ -6,15 +6,16 @@ Generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)
 
 | Metric | Value |
 |--------|-------|
-| Total Deployments | 379 |
-| Successful | 280 |
+| Total Deployments | 380 |
+| Successful | 281 |
 | Failed | 99 |
-| Success Rate | 73.8% |
+| Success Rate | 73.9% |
 
 ## Recent Activity (Last 50)
 
 | Time | Action | App | Environment | Status | Actor |
 |------|--------|-----|-------------|--------|-------|
+| 2026-12-14T23:56:37Z | deploy | example | production | success | briankwest |
 | 2026-12-14T23:47:46Z | deploy | coffee-shop | production | success | briankwest |
 | 2026-12-14T23:39:41Z | deploy | cinebot | production | success | briankwest |
 | 2026-12-14T23:31:10Z | deploy | chess | production | success | briankwest |
@@ -64,7 +65,6 @@ Generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)
 | 2026-12-09T23:59:37Z | deploy | cinebot | production | success | Len-PGH |
 | 2026-12-09T23:50:18Z | deploy | coffee-shop | production | success | Len-PGH |
 | 2026-12-09T23:35:20Z | deploy | coffee-shop | production | success | Len-PGH |
-| 2026-12-09T23:34:05Z | cleanup | coffee-shop-pr-4 | preview | success | Len-PGH |
 
 ---
 

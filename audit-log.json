@@ -1,6 +1,29 @@
 {
   "entries": [
     {
+      "id": "audit-1797288950-547753",
+      "timestamp": "2026-12-14T22:55:50Z",
+      "action": "deploy",
+      "app_name": "afterhours",
+      "environment": "production",
+      "status": "failure",
+      "actor": "briankwest",
+      "repository": "signalwire-demos/afterhours",
+      "commit": {
+        "sha": "b8ca8ab",
+        "sha_full": "b8ca8abff9a4708b023c39077a49c18358ad287e",
+        "message": ""
+      },
+      "duration": "",
+      "url": "https://afterhours.signalwire.io",
+      "note": "",
+      "workflow": {
+        "run_id": "49413689025",
+        "run_url": "https://github.com/signalwire-demos/afterhours/actions/runs/49413689025"
+      },
+      "metadata": {}
+    },
+    {
       "id": "audit-1797146147-720531",
       "timestamp": "2026-12-13T07:15:47Z",
       "action": "deploy",
@@ -9674,8 +9697,8 @@
     }
   ],
   "stats": {
-    "total_deploys": 372,
+    "total_deploys": 373,
     "successful": 274,
-    "failed": 98
+    "failed": 99
   }
 }

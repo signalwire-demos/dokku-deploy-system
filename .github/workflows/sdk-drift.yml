@@ -12,12 +12,13 @@
 #
 # A redeploy goes through the app's own Deploy workflow when GH_ORG_TOKEN may
 # start it, so it gets the usual deploy notification, release history and
-# rollback detection. Otherwise it falls back to `dokku ps:rebuild`.
+# rollback detection. Otherwise it falls back to `dokku ps:rebuild --no-cache`.
 #
-# Each redeploy installs packages afresh (buildpack cache purged, Dockerfile
-# apps built once with --no-cache): with a `>=` floor, a cached copy already
-# satisfies pip and would never upgrade. An app that pins the SDK still stays
-# behind; that is reported as "still behind", never as fixed.
+# Each redeploy must install packages afresh: with a `>=` floor, a cached copy
+# already satisfies pip and would never upgrade. The buildpack cache is purged
+# before the deploy; an app still behind (or unreadable) afterwards gets one
+# `ps:rebuild --no-cache`. An app that pins the SDK still stays behind; that
+# is reported as "still behind", never as fixed.
 #
 # Manual runs default to dry run (report only).
 #
@@ -165,37 +166,18 @@ jobs:
             return 0
           }
 
+          # A redeploy only upgrades if the build installs packages afresh.
+          # Requirements say `signalwire-sdk>=X`, which a cached copy already
+          # satisfies, so pip leaves it alone. `ps:rebuild --no-cache` skips
+          # the cache for whichever builder Dokku picks (buildpack cache
+          # purged, Dockerfile built without layers) and persists nothing.
+          # The builder can't be guessed from the repo: afterhours has a
+          # Dockerfile but builds with a buildpack, and a docker-option
+          # --no-cache aimed at "Dockerfile apps" broke its build.
           redeploy_via_dokku() {
             local app=$1
-            timeout 2400 ssh dokku ps:rebuild "$app"
+            timeout 2400 ssh dokku ps:rebuild --no-cache "$app"
           }
-
-          # A redeploy only upgrades if the build installs packages afresh.
-          # Requirements say `signalwire-sdk>=X`, which the cached copy
-          # already satisfies, so pip leaves it alone:
-          #   - buildpack apps restore their package cache -> purge it;
-          #   - Dockerfile apps reuse the cached `pip install` layer while
-          #     requirements.txt is unchanged -> build once with --no-cache.
-          # Both apply to whichever redeploy path runs next.
-          is_dockerfile_app() {  # $1 = repo
-            gh api "repos/$ORG/$1/contents/Dockerfile?ref=main" --silent >/dev/null 2>&1
-          }
-
-          fresh_build_on() {  # $1 = app, $2 = repo
-            ssh dokku repo:purge-cache "$1" >/dev/null 2>&1 || true
-            if is_dockerfile_app "$2"; then
-              NOCACHE_APP=$1
-              ssh dokku docker-options:add "$1" build --no-cache >/dev/null 2>&1 || true
-            fi
-          }
-
-          fresh_build_off() {  # always undo --no-cache so normal deploys stay fast
-            [ -n "${NOCACHE_APP:-}" ] || return 0
-            ssh dokku docker-options:remove "$NOCACHE_APP" build --no-cache >/dev/null 2>&1 || true
-            NOCACHE_APP=""
-          }
-          NOCACHE_APP=""
-          trap fresh_build_off EXIT
 
           APPS=$(ssh dokku apps:list 2>/dev/null | tail -n +2)
           [ -n "$ONLY_APPS" ] && APPS="$ONLY_APPS"
@@ -253,19 +235,32 @@ jobs:
             REDEPLOYS=$((REDEPLOYS + 1))
 
             REPO=$(repo_for "$APP")
+            # The buildpack cache is the usual culprit; purging it first lets
+            # the normal deploy upgrade most apps. The docker-options removal
+            # cleans up after an earlier version of this job (harmless if
+            # absent): a leftover build --no-cache breaks buildpack builds.
+            ssh dokku repo:purge-cache "$APP" >/dev/null 2>&1 || true
+            ssh dokku docker-options:remove "$APP" build --no-cache >/dev/null 2>&1 || true
             HOW="deploy workflow"
-            fresh_build_on "$APP" "$REPO"
             if ! redeploy_via_github "$REPO"; then
-              HOW="dokku rebuild"
+              HOW="no-cache rebuild"
               echo "  could not start $REPO's Deploy workflow; rebuilding on Dokku"
               redeploy_via_dokku "$APP" > /tmp/rebuild.log 2>&1 || true
+            else
+              # Still behind (a Dockerfile app reused its pip layer) or not
+              # readable (the deploy failed): rebuild once without any cache.
+              AFTER=$(installed_version "$APP") || AFTER=""
+              if [ -z "$AFTER" ] || is_behind "$AFTER" "$LATEST"; then
+                HOW="deploy workflow + no-cache rebuild"
+                echo "  ${AFTER:-unreadable} after the deploy; rebuilding on Dokku without cache"
+                redeploy_via_dokku "$APP" > /tmp/rebuild.log 2>&1 || true
+              fi
             fi
-            fresh_build_off
 
             if AFTER=$(installed_version "$APP"); then
               if is_behind "$AFTER" "$LATEST"; then
                 STILL=$((STILL + 1))
-                ROWS="$ROWS$APP|$BEFORE|$AFTER|still behind after $HOW (pinned or cached)\n"
+                ROWS="$ROWS$APP|$BEFORE|$AFTER|still behind after $HOW (pinned?)\n"
               else
                 UPGRADED=$((UPGRADED + 1))
                 ROWS="$ROWS$APP|$BEFORE|$AFTER|upgraded via $HOW\n"

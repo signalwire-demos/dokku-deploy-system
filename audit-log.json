@@ -1,6 +1,33 @@
 {
   "entries": [
     {
+      "id": "audit-1797892409-9f491a",
+      "timestamp": "2026-12-21T22:33:29Z",
+      "action": "preview",
+      "app_name": "bobbystable-pr-4",
+      "environment": "preview",
+      "status": "failure",
+      "actor": "Len-PGH",
+      "repository": "signalwire-demos/bobbystable",
+      "commit": {
+        "sha": "d177779",
+        "sha_full": "d177779a638762cd6db95d080312bc84c382e6d9",
+        "message": ""
+      },
+      "duration": "",
+      "url": "",
+      "note": "",
+      "workflow": {
+        "run_id": "50914429589",
+        "run_url": "https://github.com/signalwire-demos/bobbystable/actions/runs/50914429589"
+      },
+      "metadata": {
+        "pr_number": "4",
+        "pr_author": "Len-PGH",
+        "repo": "signalwire-demos/bobbystable"
+      }
+    },
+    {
       "id": "audit-1797892407-983121",
       "timestamp": "2026-12-21T22:33:27Z",
       "action": "preview",
@@ -10229,8 +10256,8 @@
     }
   ],
   "stats": {
-    "total_deploys": 393,
+    "total_deploys": 394,
     "successful": 289,
-    "failed": 104
+    "failed": 105
   }
 }

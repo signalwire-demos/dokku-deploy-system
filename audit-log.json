@@ -1,6 +1,33 @@
 {
   "entries": [
     {
+      "id": "audit-1798043383-2820b6",
+      "timestamp": "2026-12-23T16:29:43Z",
+      "action": "preview",
+      "app_name": "example-pr-4",
+      "environment": "preview",
+      "status": "success",
+      "actor": "Len-PGH",
+      "repository": "signalwire-demos/example",
+      "commit": {
+        "sha": "8a25c21",
+        "sha_full": "8a25c21a1ec6824e18b73a3085e6100cd77f1295",
+        "message": ""
+      },
+      "duration": "",
+      "url": "",
+      "note": "",
+      "workflow": {
+        "run_id": "50914445317",
+        "run_url": "https://github.com/signalwire-demos/example/actions/runs/50914445317"
+      },
+      "metadata": {
+        "pr_number": "4",
+        "pr_author": "Len-PGH",
+        "repo": "signalwire-demos/example"
+      }
+    },
+    {
       "id": "audit-1798043231-c47b71",
       "timestamp": "2026-12-23T16:27:11Z",
       "action": "cleanup",
@@ -10363,8 +10390,8 @@
     }
   ],
   "stats": {
-    "total_deploys": 397,
-    "successful": 291,
+    "total_deploys": 398,
+    "successful": 292,
     "failed": 106
   }
 }

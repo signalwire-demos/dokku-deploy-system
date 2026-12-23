@@ -1,6 +1,33 @@
 {
   "entries": [
     {
+      "id": "audit-1798066530-f7303e",
+      "timestamp": "2026-12-23T22:55:30Z",
+      "action": "preview",
+      "app_name": "coffee-shop-pr-5",
+      "environment": "preview",
+      "status": "success",
+      "actor": "Len-PGH",
+      "repository": "signalwire-demos/coffee-shop",
+      "commit": {
+        "sha": "fbf8155",
+        "sha_full": "fbf8155ce002a490fd4951f92c4c468ae931188f",
+        "message": ""
+      },
+      "duration": "",
+      "url": "",
+      "note": "",
+      "workflow": {
+        "run_id": "51457276094",
+        "run_url": "https://github.com/signalwire-demos/coffee-shop/actions/runs/51457276094"
+      },
+      "metadata": {
+        "pr_number": "5",
+        "pr_author": "Len-PGH",
+        "repo": "signalwire-demos/coffee-shop"
+      }
+    },
+    {
       "id": "audit-1798059668-c576a9",
       "timestamp": "2026-12-23T21:01:08Z",
       "action": "deploy",
@@ -10726,8 +10753,8 @@
     }
   ],
   "stats": {
-    "total_deploys": 408,
-    "successful": 299,
+    "total_deploys": 409,
+    "successful": 300,
     "failed": 109
   }
 }

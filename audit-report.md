@@ -6,15 +6,16 @@ Generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)
 
 | Metric | Value |
 |--------|-------|
-| Total Deployments | 406 |
-| Successful | 297 |
+| Total Deployments | 407 |
+| Successful | 298 |
 | Failed | 109 |
-| Success Rate | 73.1% |
+| Success Rate | 73.2% |
 
 ## Recent Activity (Last 50)
 
 | Time | Action | App | Environment | Status | Actor |
 |------|--------|-----|-------------|--------|-------|
+| 2026-12-23T20:57:31Z | preview | blackjack-pr-10 | preview | success | Len-PGH |
 | 2026-12-23T19:49:49Z | deploy | blackjack | production | failure | Len-PGH |
 | 2026-12-23T19:47:22Z | cleanup | blackjack-pr-8 | preview | success | Len-PGH |
 | 2026-12-23T19:31:03Z | preview | blackjack-pr-8 | preview | success | Len-PGH |
@@ -64,7 +65,6 @@ Generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)
 | 2026-12-13T06:06:42Z | deploy | cabby | production | success | briankwest |
 | 2026-12-13T05:58:34Z | deploy | bobbystable | production | success | briankwest |
 | 2026-12-13T05:49:43Z | deploy | blackjack | production | success | briankwest |
-| 2026-12-13T04:26:11Z | deploy | techtarot | production | success | Len-PGH |
 
 ---
 

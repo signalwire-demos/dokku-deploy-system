@@ -1,6 +1,33 @@
 {
   "entries": [
     {
+      "id": "audit-1798066679-653802",
+      "timestamp": "2026-12-23T22:57:59Z",
+      "action": "preview",
+      "app_name": "holyguacamole-pr-7",
+      "environment": "preview",
+      "status": "success",
+      "actor": "Len-PGH",
+      "repository": "signalwire-demos/holyguacamole",
+      "commit": {
+        "sha": "265ebaf",
+        "sha_full": "265ebaf9fb48338bf3efef30115a133fd46ac188",
+        "message": ""
+      },
+      "duration": "",
+      "url": "",
+      "note": "",
+      "workflow": {
+        "run_id": "51457292326",
+        "run_url": "https://github.com/signalwire-demos/holyguacamole/actions/runs/51457292326"
+      },
+      "metadata": {
+        "pr_number": "7",
+        "pr_author": "Len-PGH",
+        "repo": "signalwire-demos/holyguacamole"
+      }
+    },
+    {
       "id": "audit-1798066667-b86633",
       "timestamp": "2026-12-23T22:57:47Z",
       "action": "preview",
@@ -10834,8 +10861,8 @@
     }
   ],
   "stats": {
-    "total_deploys": 412,
-    "successful": 303,
+    "total_deploys": 413,
+    "successful": 304,
     "failed": 109
   }
 }

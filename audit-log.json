@@ -1,6 +1,33 @@
 {
   "entries": [
     {
+      "id": "audit-1798069644-62d183",
+      "timestamp": "2026-12-23T23:47:24Z",
+      "action": "preview",
+      "app_name": "cinebot-pr-11",
+      "environment": "preview",
+      "status": "success",
+      "actor": "Len-PGH",
+      "repository": "signalwire-demos/cinebot",
+      "commit": {
+        "sha": "73319ac",
+        "sha_full": "73319ac2abbbd17235a17f8d067fc5f0b6ef378b",
+        "message": ""
+      },
+      "duration": "",
+      "url": "",
+      "note": "",
+      "workflow": {
+        "run_id": "51466307988",
+        "run_url": "https://github.com/signalwire-demos/cinebot/actions/runs/51466307988"
+      },
+      "metadata": {
+        "pr_number": "11",
+        "pr_author": "Len-PGH",
+        "repo": "signalwire-demos/cinebot"
+      }
+    },
+    {
       "id": "audit-1798069344-89bb57",
       "timestamp": "2026-12-23T23:42:24Z",
       "action": "preview",
@@ -10942,8 +10969,8 @@
     }
   ],
   "stats": {
-    "total_deploys": 416,
-    "successful": 307,
+    "total_deploys": 417,
+    "successful": 308,
     "failed": 109
   }
 }

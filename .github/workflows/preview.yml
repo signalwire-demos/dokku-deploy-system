@@ -439,22 +439,40 @@ jobs:
           ALL_VARS="$_GH_VARS_JSON"
 
           # Fetch environment-level variables from GitHub API (not included
-          # in toJSON(vars) for reusable workflows)
-          ENV_VARS=$(gh api "repos/${{ github.repository }}/environments/preview/variables" \
+          # in toJSON(vars) for reusable workflows). TARGET_REPO, not
+          # github.repository: on a manual run for an external PR the workflow
+          # runs in this repo, not in the app's.
+          ENV_VARS=$(gh api "repos/${{ env.TARGET_REPO }}/environments/preview/variables?per_page=100" \
             --jq '[.variables[] | {(.name): .value}] | add // {}' 2>/dev/null || echo "{}")
 
-          # Merge: org/repo vars, then environment vars, then secrets (most specific wins)
-          MERGED=$(printf '%s\n%s\n%s' "$ALL_VARS" "$ENV_VARS" "$APP_SECRETS" | jq -s '.[0] * .[1] * .[2]')
+          # The production environment's variables, so a preview is configured
+          # like production (an API key, a phone number) unless the repo's
+          # preview environment says otherwise. Variables only: GitHub gives an
+          # environment's secrets to jobs in that environment alone, so a
+          # production secret a preview needs must be added to 'preview'.
+          PROD_VARS=$(gh api "repos/${{ env.TARGET_REPO }}/environments/production/variables?per_page=100" \
+            --jq '[.variables[] | {(.name): .value}] | add // {}' 2>/dev/null || echo "{}")
+
+          # Merge: org/repo vars, then production environment vars, then preview
+          # environment vars, then secrets (most specific wins). SWML_PROXY_URL_BASE
+          # is skipped from all of them below: a preview's is always its own URL.
+          MERGED=$(printf '%s\n%s\n%s\n%s' "$ALL_VARS" "$PROD_VARS" "$ENV_VARS" "$APP_SECRETS" | jq -s '.[0] * .[1] * .[2] * .[3]')
+          echo "Inherited from production: $(echo "$PROD_VARS" | jq -r 'del(.SWML_PROXY_URL_BASE) | keys | join(" ")')"
 
           # Clear existing config to ensure a clean slate
           ssh dokku config:clear --no-restart ${{ env.APP_NAME }} 2>/dev/null || true
 
-          # Start with required system vars
-          CONFIG_VARS="APP_ENV=preview APP_NAME=${{ env.APP_NAME }} APP_URL=https://$DOMAIN AGENT_NAME=${{ env.APP_NAME }} PR_NUMBER=${{ env.PR_NUMBER }} GIT_REV=${{ env.HEAD_SHA }}"
+          # Start with required system vars. SWML_PROXY_URL_BASE is the URL the
+          # agent gives SignalWire for its webhooks, so a preview always gets its
+          # own: a repo value is the production URL, and a preview that sends its
+          # webhooks there is testing production, not the PR.
+          CONFIG_VARS="APP_ENV=preview APP_NAME=${{ env.APP_NAME }} APP_URL=https://$DOMAIN SWML_PROXY_URL_BASE=https://$DOMAIN"
+          CONFIG_VARS="$CONFIG_VARS AGENT_NAME=${{ env.APP_NAME }} PR_NUMBER=${{ env.PR_NUMBER }} GIT_REV=${{ env.HEAD_SHA }}"
 
           # Add all merged variables
           VARCOUNT=0
           for key in $(echo "$MERGED" | jq -r 'keys[]'); do
+            [ "$key" = "SWML_PROXY_URL_BASE" ] && continue
             value=$(echo "$MERGED" | jq -r --arg k "$key" '.[$k]')
             if [ -n "$value" ]; then
               CONFIG_VARS="$CONFIG_VARS $key=$value"
@@ -464,7 +482,7 @@ jobs:
 
           ssh dokku config:set --no-restart ${{ env.APP_NAME }} $CONFIG_VARS > /dev/null
 
-          echo "Environment variables set ($VARCOUNT vars + 6 system vars)"
+          echo "Environment variables set ($VARCOUNT vars + 7 system vars)"
 
           # Configure domain
           ssh dokku domains:clear ${{ env.APP_NAME }} 2>/dev/null || true
@@ -476,6 +494,57 @@ jobs:
           [ -z "$MEMORY" ] && MEMORY="256m"
           [ -z "$CPU" ] && CPU="0.5"
           ssh dokku resource:limit ${{ env.APP_NAME }} --memory $MEMORY --cpu $CPU || true
+
+      - name: Check app.json required env vars
+        run: |
+          # Dokku checks app.json's required env vars on an app's first deploy
+          # only, so production apps deployed long ago are never checked, while
+          # every preview is a first deploy. A required var with no value, no
+          # default and no generator fails the release after a full build, with
+          # only the first missing name in the log. Check them all up front.
+          if [ ! -f app.json ]; then
+            echo "No app.json, nothing to check"
+            exit 0
+          fi
+
+          if [ "$(ssh dokku ps:report ${{ env.APP_NAME }} --deployed 2>/dev/null)" = "true" ]; then
+            echo "Already deployed once; Dokku does not check app.json env vars again"
+            exit 0
+          fi
+
+          if ! REQUIRED=$(jq -r '(.env // {}) | to_entries[]
+                | select(.value | type == "object")
+                | select(.value.required != false)
+                | select((.value.value // "") == "")
+                | select(.value.generator != "secret")
+                | .key' app.json); then
+            echo "::warning::app.json could not be parsed; leaving its env check to Dokku"
+            exit 0
+          fi
+
+          # Names only: config:keys never prints a value
+          if ! SET=$(ssh dokku config:keys ${{ env.APP_NAME }}); then
+            echo "::warning::Could not list the preview's config keys; leaving the app.json env check to Dokku"
+            exit 0
+          fi
+
+          MISSING=""
+          for key in $REQUIRED; do
+            grep -qxF "$key" <<< "$SET" || MISSING="$MISSING $key"
+          done
+
+          if [ -n "$MISSING" ]; then
+            echo "::error::app.json requires env vars this preview does not have:$MISSING"
+            echo ""
+            echo "Dokku refuses a first deploy without them. Either:"
+            echo "  - add each one to this repo's 'preview' environment (Settings → Environments → preview),"
+            echo "    as a variable, or as a secret for credentials; or"
+            echo "  - in app.json, give it a \"value\" default, \"generator\": \"secret\", or \"required\": false"
+            echo "    if the app runs without it."
+            exit 1
+          fi
+
+          echo "All app.json required env vars are set"
 
       - name: Deploy preview
         run: |

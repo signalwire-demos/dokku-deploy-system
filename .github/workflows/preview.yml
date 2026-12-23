@@ -85,6 +85,13 @@ on:
         required: false
       DISCORD_WEBHOOK_URL:
         required: false
+      # Used by cleanup to delete the preview's SWML handler
+      SIGNALWIRE_SPACE_NAME:
+        required: false
+      SIGNALWIRE_PROJECT_ID:
+        required: false
+      SIGNALWIRE_TOKEN:
+        required: false
 
 jobs:
   # ═══════════════════════════════════════════════════════════════════════════
@@ -454,10 +461,12 @@ jobs:
             --jq '[.variables[] | {(.name): .value}] | add // {}' 2>/dev/null || echo "{}")
 
           # Merge: org/repo vars, then production environment vars, then preview
-          # environment vars, then secrets (most specific wins). SWML_PROXY_URL_BASE
-          # is skipped from all of them below: a preview's is always its own URL.
+          # environment vars, then secrets (most specific wins). PREVIEW_OWN vars
+          # are skipped from all of them below: a preview always gets its own.
+          PREVIEW_OWN="SWML_PROXY_URL_BASE AGENT_NAME"
           MERGED=$(printf '%s\n%s\n%s\n%s' "$ALL_VARS" "$PROD_VARS" "$ENV_VARS" "$APP_SECRETS" | jq -s '.[0] * .[1] * .[2] * .[3]')
-          echo "Inherited from production: $(echo "$PROD_VARS" | jq -r 'del(.SWML_PROXY_URL_BASE) | keys | join(" ")')"
+          echo "Inherited from production: $(echo "$PROD_VARS" | jq -r --arg own "$PREVIEW_OWN" \
+            'with_entries(select(.key as $k | ($own | split(" ") | index($k)) | not)) | keys | join(" ")')"
 
           # Clear existing config to ensure a clean slate
           ssh dokku config:clear --no-restart ${{ env.APP_NAME }} 2>/dev/null || true
@@ -465,14 +474,17 @@ jobs:
           # Start with required system vars. SWML_PROXY_URL_BASE is the URL the
           # agent gives SignalWire for its webhooks, so a preview always gets its
           # own: a repo value is the production URL, and a preview that sends its
-          # webhooks there is testing production, not the PR.
+          # webhooks there is testing production, not the PR. AGENT_NAME is the
+          # name the demos find their SWML handler by at startup, then point it
+          # at their own URL: a preview with production's name would take
+          # production's handler, and every caller would reach the PR.
           CONFIG_VARS="APP_ENV=preview APP_NAME=${{ env.APP_NAME }} APP_URL=https://$DOMAIN SWML_PROXY_URL_BASE=https://$DOMAIN"
           CONFIG_VARS="$CONFIG_VARS AGENT_NAME=${{ env.APP_NAME }} PR_NUMBER=${{ env.PR_NUMBER }} GIT_REV=${{ env.HEAD_SHA }}"
 
           # Add all merged variables
           VARCOUNT=0
           for key in $(echo "$MERGED" | jq -r 'keys[]'); do
-            [ "$key" = "SWML_PROXY_URL_BASE" ] && continue
+            case " $PREVIEW_OWN " in *" $key "*) continue ;; esac
             value=$(echo "$MERGED" | jq -r --arg k "$key" '.[$k]')
             if [ -n "$value" ]; then
               CONFIG_VARS="$CONFIG_VARS $key=$value"
@@ -863,6 +875,66 @@ jobs:
           echo "Destroying preview app: ${{ env.APP_NAME }}"
           ssh -i ~/.ssh/deploy_key dokku@${{ secrets.DOKKU_HOST }} \
             apps:destroy ${{ env.APP_NAME }} --force || true
+
+      - name: Delete the preview's SWML handler
+        # After the app is destroyed, so it can't re-create the handler.
+        env:
+          SW_SPACE: ${{ secrets.SIGNALWIRE_SPACE_NAME }}
+          SW_PROJECT: ${{ secrets.SIGNALWIRE_PROJECT_ID }}
+          SW_TOKEN: ${{ secrets.SIGNALWIRE_TOKEN }}
+        run: |
+          # The demos create a SWML handler named after AGENT_NAME at startup,
+          # which a preview sets to its app name. Destroying the app leaves the
+          # handler in the SignalWire space. Delete handlers with exactly the
+          # preview's name, and only a name that ends in -pr-<number>, so a
+          # production handler is never a match. Never fails the cleanup.
+          python3 - <<'EOF'
+          import base64, json, os, re, sys, urllib.parse, urllib.request
+
+          name = os.environ["APP_NAME"]
+          space = os.environ.get("SW_SPACE", "").strip()
+          project = os.environ.get("SW_PROJECT", "").strip()
+          token = os.environ.get("SW_TOKEN", "").strip()
+
+          if not re.fullmatch(r".+-pr-[0-9]+", name):
+              print(f"::warning::{name} is not a preview app name; not deleting any handler")
+              sys.exit(0)
+          if not (space and project and token):
+              print("No SignalWire credentials; skipping SWML handler cleanup")
+              sys.exit(0)
+
+          host = space if "." in space else f"{space}.signalwire.com"
+          base = f"https://{host}/api/fabric/resources/swml_webhooks"
+          auth = "Basic " + base64.b64encode(f"{project}:{token}".encode()).decode()
+
+          def call(method, url):
+              req = urllib.request.Request(url, method=method, headers={"Authorization": auth, "Accept": "application/json"})
+              with urllib.request.urlopen(req, timeout=30) as resp:
+                  body = resp.read()
+                  return json.loads(body) if body else None
+
+          try:
+              matches, params, seen = [], {}, set()
+              while True:
+                  page = call("GET", base + ("?" + urllib.parse.urlencode(params) if params else ""))
+                  for h in page.get("data", []):
+                      hname = (h.get("swml_webhook") or {}).get("name") or h.get("display_name")
+                      if hname == name:
+                          matches.append(h["id"])
+                  nxt = (page.get("links") or {}).get("next")
+                  if not nxt or nxt in seen:
+                      break
+                  seen.add(nxt)
+                  params = {k: v[0] for k, v in urllib.parse.parse_qs(urllib.parse.urlparse(nxt).query).items()}
+
+              if not matches:
+                  print(f"No SWML handler named {name}")
+              for hid in matches:
+                  call("DELETE", f"{base}/{hid}")
+                  print(f"Deleted SWML handler {name} ({hid})")
+          except Exception as e:
+              print(f"::warning::SWML handler cleanup for {name} failed: {e}")
+          EOF
 
       - name: Update PR comment
         uses: actions/github-script@v7

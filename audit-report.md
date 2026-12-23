@@ -6,8 +6,8 @@ Generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)
 
 | Metric | Value |
 |--------|-------|
-| Total Deployments | 403 |
-| Successful | 295 |
+| Total Deployments | 404 |
+| Successful | 296 |
 | Failed | 108 |
 | Success Rate | 73.2% |
 
@@ -15,6 +15,7 @@ Generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)
 
 | Time | Action | App | Environment | Status | Actor |
 |------|--------|-----|-------------|--------|-------|
+| 2026-12-23T18:10:27Z | preview | blackjack-pr-8 | preview | success | Len-PGH |
 | 2026-12-23T17:52:53Z | preview | blackjack-pr-8 | preview | success | Len-PGH |
 | 2026-12-23T17:00:42Z | preview | blackjack-pr-8 | preview | success | Len-PGH |
 | 2026-12-23T16:54:48Z | preview | blackjack-pr-8 | preview | failure | Len-PGH |
@@ -64,7 +65,6 @@ Generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)
 | 2026-12-13T04:24:11Z | cleanup | techtarot-pr-2 | preview | success | Len-PGH |
 | 2026-12-13T04:23:10Z | preview | techtarot-pr-2 | preview | success | Len-PGH |
 | 2026-12-12T22:17:43Z | deploy | techtarot | production | failure | briankwest |
-| 2026-12-12T22:09:09Z | deploy | santa | production | success | briankwest |
 
 ---
 

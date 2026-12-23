@@ -15,6 +15,7 @@ Generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)
 
 | Time | Action | App | Environment | Status | Actor |
 |------|--------|-----|-------------|--------|-------|
+| 2026-12-23T19:47:22Z | cleanup | blackjack-pr-8 | preview | success | Len-PGH |
 | 2026-12-23T19:31:03Z | preview | blackjack-pr-8 | preview | success | Len-PGH |
 | 2026-12-23T18:10:27Z | preview | blackjack-pr-8 | preview | success | Len-PGH |
 | 2026-12-23T17:52:53Z | preview | blackjack-pr-8 | preview | success | Len-PGH |
@@ -64,7 +65,6 @@ Generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)
 | 2026-12-13T05:49:43Z | deploy | blackjack | production | success | briankwest |
 | 2026-12-13T04:26:11Z | deploy | techtarot | production | success | Len-PGH |
 | 2026-12-13T04:24:11Z | cleanup | techtarot-pr-2 | preview | success | Len-PGH |
-| 2026-12-13T04:23:10Z | preview | techtarot-pr-2 | preview | success | Len-PGH |
 
 ---
 

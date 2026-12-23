@@ -1,6 +1,33 @@
 {
   "entries": [
     {
+      "id": "audit-1798045242-98478d",
+      "timestamp": "2026-12-23T17:00:42Z",
+      "action": "preview",
+      "app_name": "blackjack-pr-8",
+      "environment": "preview",
+      "status": "success",
+      "actor": "Len-PGH",
+      "repository": "signalwire-demos/blackjack",
+      "commit": {
+        "sha": "84bde2c",
+        "sha_full": "84bde2c486f131c43f46a66939d27e74ac84ba1c",
+        "message": ""
+      },
+      "duration": "",
+      "url": "",
+      "note": "",
+      "workflow": {
+        "run_id": "51388002643",
+        "run_url": "https://github.com/signalwire-demos/blackjack/actions/runs/51388002643"
+      },
+      "metadata": {
+        "pr_number": "8",
+        "pr_author": "Len-PGH",
+        "repo": "signalwire-demos/blackjack"
+      }
+    },
+    {
       "id": "audit-1798044888-090baf",
       "timestamp": "2026-12-23T16:54:48Z",
       "action": "preview",
@@ -10493,8 +10520,8 @@
     }
   ],
   "stats": {
-    "total_deploys": 401,
-    "successful": 293,
+    "total_deploys": 402,
+    "successful": 294,
     "failed": 108
   }
 }

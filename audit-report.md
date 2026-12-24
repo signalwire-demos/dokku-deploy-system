@@ -6,15 +6,16 @@ Generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)
 
 | Metric | Value |
 |--------|-------|
-| Total Deployments | 427 |
-| Successful | 318 |
+| Total Deployments | 428 |
+| Successful | 319 |
 | Failed | 109 |
-| Success Rate | 74.4% |
+| Success Rate | 74.5% |
 
 ## Recent Activity (Last 50)
 
 | Time | Action | App | Environment | Status | Actor |
 |------|--------|-----|-------------|--------|-------|
+| 2026-12-24T17:14:38Z | preview | holyguacamole-pr-7 | preview | success | Len-PGH |
 | 2026-12-24T16:58:42Z | preview | holyguacamole-pr-7 | preview | success | Len-PGH |
 | 2026-12-24T01:30:08Z | deploy | coffee-shop | production | success | Len-PGH |
 | 2026-12-24T01:29:06Z | cleanup | coffee-shop-pr-5 | preview | success | Len-PGH |
@@ -64,7 +65,6 @@ Generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)
 | 2026-12-17T04:22:32Z | cleanup | santa-pr-5 | preview | success | Len-PGH |
 | 2026-12-17T04:20:36Z | preview | santa-pr-5 | preview | success | Len-PGH |
 | 2026-12-17T04:12:34Z | preview | santa-pr-5 | preview | failure | Len-PGH |
-| 2026-12-17T03:58:36Z | preview | santa-pr-5 | preview | failure | Len-PGH |
 
 ---
 

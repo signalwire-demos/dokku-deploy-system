@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-24T01:30:17Z",
+  "last_updated": "2026-12-24T05:43:45Z",
   "apps": [
     {
       "name": "afterhours",
@@ -103,7 +103,7 @@
       "base_app": "cinebot",
       "environment": "production",
       "repo": "signalwire-demos/cinebot",
-      "status": "success",
+      "status": "running",
       "url": "https://cinebot.signalwire.io",
       "last_deploy": "2026-12-24T00:17:41Z",
       "last_deploy_by": "Len-PGH",
@@ -116,23 +116,11 @@
       }
     },
     {
-      "name": "cinebot-pr-11",
-      "base_app": "cinebot",
-      "environment": "preview",
-      "repo": "signalwire-demos/cinebot",
-      "status": "running",
-      "url": null,
-      "last_deploy": null,
-      "last_deploy_by": null,
-      "commit_sha": null,
-      "uptime": null
-    },
-    {
       "name": "coffee-shop",
       "base_app": "coffee-shop",
       "environment": "production",
       "repo": null,
-      "status": "success",
+      "status": "running",
       "url": "https://coffee-shop.signalwire.io",
       "last_deploy": "2026-12-24T01:30:17Z",
       "last_deploy_by": "Len-PGH",
@@ -143,18 +131,6 @@
         "response_time_ms": 141,
         "last_check": "2026-12-24T01:30:17Z"
       }
-    },
-    {
-      "name": "coffee-shop-pr-5",
-      "base_app": "coffee-shop",
-      "environment": "preview",
-      "repo": null,
-      "status": "running",
-      "url": null,
-      "last_deploy": null,
-      "last_deploy_by": null,
-      "commit_sha": null,
-      "uptime": null
     },
     {
       "name": "example",

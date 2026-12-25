@@ -1,6 +1,29 @@
 {
   "entries": [
     {
+      "id": "audit-1798202674-11de8b",
+      "timestamp": "2026-12-25T12:44:34Z",
+      "action": "deploy",
+      "app_name": "bobbystable",
+      "environment": "production",
+      "status": "failure",
+      "actor": "briankwest",
+      "repository": "signalwire-demos/bobbystable",
+      "commit": {
+        "sha": "02338aa",
+        "sha_full": "02338aad8b98dac8ec0bfb961063c3affa41b610",
+        "message": ""
+      },
+      "duration": "",
+      "url": "https://bobbystable.signalwire.io",
+      "note": "",
+      "workflow": {
+        "run_id": "51786671302",
+        "run_url": "https://github.com/signalwire-demos/bobbystable/actions/runs/51786671302"
+      },
+      "metadata": {}
+    },
+    {
       "id": "audit-1798202145-ad6d72",
       "timestamp": "2026-12-25T12:35:45Z",
       "action": "deploy",
@@ -11356,8 +11379,8 @@
     }
   ],
   "stats": {
-    "total_deploys": 430,
+    "total_deploys": 431,
     "successful": 321,
-    "failed": 109
+    "failed": 110
   }
 }

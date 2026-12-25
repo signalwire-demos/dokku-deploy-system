@@ -1,6 +1,29 @@
 {
   "entries": [
     {
+      "id": "audit-1798207950-c5b65b",
+      "timestamp": "2026-12-25T14:12:30Z",
+      "action": "deploy",
+      "app_name": "techtarot",
+      "environment": "production",
+      "status": "success",
+      "actor": "briankwest",
+      "repository": "signalwire-demos/techtarot",
+      "commit": {
+        "sha": "acd4f25",
+        "sha_full": "acd4f250a4054eaced932167288c445957392868",
+        "message": "Merge pull request #2 from signalwire-demos/drop-signalwire-me"
+      },
+      "duration": "2m 10s",
+      "url": "https://techtarot.signalwire.io",
+      "note": "",
+      "workflow": {
+        "run_id": "51797340522",
+        "run_url": "https://github.com/signalwire-demos/techtarot/actions/runs/51797340522"
+      },
+      "metadata": {}
+    },
+    {
       "id": "audit-1798207395-d36cba",
       "timestamp": "2026-12-25T14:03:15Z",
       "action": "deploy",
@@ -11563,8 +11586,8 @@
     }
   ],
   "stats": {
-    "total_deploys": 439,
-    "successful": 328,
+    "total_deploys": 440,
+    "successful": 329,
     "failed": 111
   }
 }

@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-20T03:07:11Z",
+  "timestamp": "2026-12-27T03:47:01Z",
   "period": "weekly",
   "hours": 168,
   "apps": [
@@ -49,6 +49,22 @@
         "memory": 0.840,
         "storage": 0,
         "total": 4.200
+      }
+    },
+    {
+      "name": "bobbystable-pr-4",
+      "environment": "preview",
+      "resources": {
+        "cpu": 0.5,
+        "memory_gb": 0.25,
+        "storage_gb": 0,
+        "instances": 1
+      },
+      "costs": {
+        "cpu": 0.84,
+        "memory": 0.210,
+        "storage": 0,
+        "total": 1.050
       }
     },
     {
@@ -132,6 +148,22 @@
       }
     },
     {
+      "name": "example-pr-4",
+      "environment": "preview",
+      "resources": {
+        "cpu": 0.5,
+        "memory_gb": 0.25,
+        "storage_gb": 0,
+        "instances": 1
+      },
+      "costs": {
+        "cpu": 0.84,
+        "memory": 0.210,
+        "storage": 0,
+        "total": 1.050
+      }
+    },
+    {
       "name": "goair",
       "environment": "production",
       "resources": {
@@ -161,6 +193,22 @@
         "memory": 0.840,
         "storage": 0,
         "total": 4.200
+      }
+    },
+    {
+      "name": "holyguacamole-pr-7",
+      "environment": "preview",
+      "resources": {
+        "cpu": 0.5,
+        "memory_gb": 0.25,
+        "storage_gb": 0,
+        "instances": 1
+      },
+      "costs": {
+        "cpu": 0.84,
+        "memory": 0.210,
+        "storage": 0,
+        "total": 1.050
       }
     },
     {
@@ -261,10 +309,10 @@
     }
   ],
   "totals": {
-    "cpu": 24,
-    "memory_gb": 12.0,
+    "cpu": 25.5,
+    "memory_gb": 12.75,
     "storage_gb": 0,
-    "cost": 50.400
+    "cost": 53.550
   },
   "rates": {
     "cpu_per_hour": 0.01,

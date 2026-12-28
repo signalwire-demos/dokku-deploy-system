@@ -6,15 +6,16 @@ Generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)
 
 | Metric | Value |
 |--------|-------|
-| Total Deployments | 443 |
-| Successful | 332 |
+| Total Deployments | 444 |
+| Successful | 333 |
 | Failed | 111 |
-| Success Rate | 74.9% |
+| Success Rate | 75.0% |
 
 ## Recent Activity (Last 50)
 
 | Time | Action | App | Environment | Status | Actor |
 |------|--------|-----|-------------|--------|-------|
+| 2026-12-28T20:50:14Z | preview | holyguacamole-pr-7 | preview | success | Len-PGH |
 | 2026-12-28T20:38:08Z | preview | holyguacamole-pr-7 | preview | success | Len-PGH |
 | 2026-12-28T20:22:18Z | preview | holyguacamole-pr-7 | preview | success | Len-PGH |
 | 2026-12-28T20:05:19Z | preview | holyguacamole-pr-7 | preview | success | Len-PGH |
@@ -64,7 +65,6 @@ Generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)
 | 2026-12-23T16:54:48Z | preview | blackjack-pr-8 | preview | failure | Len-PGH |
 | 2026-12-23T16:53:23Z | cleanup | blackjack-pr-8 | preview | success | Len-PGH |
 | 2026-12-23T16:30:40Z | deploy | blackjack | production | failure | Len-PGH |
-| 2026-12-23T16:29:46Z | preview | cinebot-pr-11 | preview | success | Len-PGH |
 
 ---
 

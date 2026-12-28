@@ -6,15 +6,16 @@ Generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)
 
 | Metric | Value |
 |--------|-------|
-| Total Deployments | 451 |
-| Successful | 339 |
+| Total Deployments | 452 |
+| Successful | 340 |
 | Failed | 112 |
-| Success Rate | 75.1% |
+| Success Rate | 75.2% |
 
 ## Recent Activity (Last 50)
 
 | Time | Action | App | Environment | Status | Actor |
 |------|--------|-----|-------------|--------|-------|
+| 2026-12-28T21:58:01Z | preview | bobbystable-pr-4 | preview | success | Len-PGH |
 | 2026-12-28T21:46:25Z | preview | bobbystable-pr-4 | preview | success | Len-PGH |
 | 2026-12-28T21:34:24Z | deploy | holyguacamole | production | success | Len-PGH |
 | 2026-12-28T21:31:22Z | cleanup | holyguacamole-pr-8 | preview | success | Len-PGH |
@@ -64,7 +65,6 @@ Generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)
 | 2026-12-23T22:55:30Z | preview | coffee-shop-pr-5 | preview | success | Len-PGH |
 | 2026-12-23T21:01:08Z | deploy | blackjack | production | success | Len-PGH |
 | 2026-12-23T20:59:10Z | cleanup | blackjack-pr-10 | preview | success | Len-PGH |
-| 2026-12-23T20:57:31Z | preview | blackjack-pr-10 | preview | success | Len-PGH |
 
 ---
 

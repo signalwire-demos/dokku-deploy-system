@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-29T21:01:29Z",
+  "last_updated": "2026-12-29T23:21:40Z",
   "apps": [
     {
       "name": "afterhours",
@@ -40,7 +40,7 @@
       "base_app": "bobbystable",
       "environment": "production",
       "repo": "signalwire-demos/bobbystable",
-      "status": "failure",
+      "status": "running",
       "url": "https://bobbystable.signalwire.io",
       "last_deploy": "2026-12-29T21:01:29Z",
       "last_deploy_by": "Len-PGH",
@@ -51,18 +51,6 @@
         "response_time_ms": 260,
         "last_check": "2026-12-29T21:01:29Z"
       }
-    },
-    {
-      "name": "bobbystable-pr-4",
-      "base_app": "bobbystable",
-      "environment": "preview",
-      "repo": "signalwire-demos/bobbystable",
-      "status": "running",
-      "url": null,
-      "last_deploy": null,
-      "last_deploy_by": null,
-      "commit_sha": null,
-      "uptime": null
     },
     {
       "name": "cabby",

@@ -6,15 +6,16 @@ Generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)
 
 | Metric | Value |
 |--------|-------|
-| Total Deployments | 465 |
-| Successful | 350 |
+| Total Deployments | 466 |
+| Successful | 351 |
 | Failed | 115 |
-| Success Rate | 75.2% |
+| Success Rate | 75.3% |
 
 ## Recent Activity (Last 50)
 
 | Time | Action | App | Environment | Status | Actor |
 |------|--------|-----|-------------|--------|-------|
+| 2026-12-30T23:12:59Z | deploy | ginospizza | production | success | Len-PGH |
 | 2026-12-30T22:46:24Z | deploy | ginospizza | production | success | Len-PGH |
 | 2026-12-30T22:31:22Z | deploy | ginospizza | production | failure | Len-PGH |
 | 2026-12-30T22:27:38Z | cleanup | ginospizza-pr-3 | preview | success | Len-PGH |
@@ -64,7 +65,6 @@ Generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)
 | 2026-12-24T01:13:18Z | preview | coffee-shop-pr-5 | preview | success | Len-PGH |
 | 2026-12-24T01:11:19Z | preview | coffee-shop-pr-5 | preview | success | Len-PGH |
 | 2026-12-24T01:03:32Z | preview | coffee-shop-pr-5 | preview | success | Len-PGH |
-| 2026-12-24T00:52:43Z | preview | coffee-shop-pr-5 | preview | success | Len-PGH |
 
 ---
 

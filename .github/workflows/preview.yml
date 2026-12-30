@@ -450,15 +450,21 @@ jobs:
           # github.repository: on a manual run for an external PR the workflow
           # runs in this repo, not in the app's.
           ENV_VARS=$(gh api "repos/${{ env.TARGET_REPO }}/environments/preview/variables?per_page=100" \
-            --jq '[.variables[] | {(.name): .value}] | add // {}' 2>/dev/null || echo "{}")
+            --jq '[.variables[] | {(.name): .value}] | add // {}' 2>/dev/null) \
+            || ENV_VARS="{}"
 
           # The production environment's variables, so a preview is configured
           # like production (an API key, a phone number) unless the repo's
           # preview environment says otherwise. Variables only: GitHub gives an
           # environment's secrets to jobs in that environment alone, so a
           # production secret a preview needs must be added to 'preview'.
+          # On a 404 (no such environment yet: an app that has never deployed
+          # to production) gh still prints the error body, so a fallback
+          # appended with "|| echo" was merged in as variables ("message=Not
+          # Found" broke config:set). Replace the output instead.
           PROD_VARS=$(gh api "repos/${{ env.TARGET_REPO }}/environments/production/variables?per_page=100" \
-            --jq '[.variables[] | {(.name): .value}] | add // {}' 2>/dev/null || echo "{}")
+            --jq '[.variables[] | {(.name): .value}] | add // {}' 2>/dev/null) \
+            || PROD_VARS="{}"
 
           # Merge: org/repo vars, then production environment vars, then preview
           # environment vars, then secrets (most specific wins). PREVIEW_OWN vars

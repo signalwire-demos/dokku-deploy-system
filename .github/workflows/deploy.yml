@@ -580,7 +580,8 @@ jobs:
           # Fetch environment-level variables from GitHub API (not included
           # in toJSON(vars) for reusable workflows)
           ENV_VARS=$(gh api "repos/${{ github.repository }}/environments/${{ env.ENVIRONMENT }}/variables" \
-            --jq '[.variables[] | {(.name): .value}] | add // {}' 2>/dev/null || echo "{}")
+            --jq '[.variables[] | {(.name): .value}] | add // {}' 2>/dev/null) \
+            || ENV_VARS="{}"
 
           # Merge: org/repo vars, then environment vars, then secrets (most specific wins)
           MERGED=$(printf '%s\n%s\n%s' "$ALL_VARS" "$ENV_VARS" "$APP_SECRETS" | jq -s '.[0] * .[1] * .[2]')

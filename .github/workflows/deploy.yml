@@ -242,6 +242,41 @@ jobs:
           output: 'trivy-results.json'
           severity: 'CRITICAL,HIGH,MEDIUM'
 
+      # A scan can report zero findings because it saw nothing. Two ways:
+      #   1. The vulnerability DB is stale (a failed download falls back to an
+      #      old cached copy), so anything published since reads as clean.
+      #      This fails the job.
+      #   2. Nothing in the repo lists exact package versions (requirements.txt
+      #      with >= ranges, no lockfile), so no package was checked at all.
+      #      This only warns: today that is every demo, and OS packages exist
+      #      only in the built image, which this repo scan never sees.
+      - name: Check what the scan could see
+        run: |
+          trivy version --format json --cache-dir .cache/trivy > trivy-version.json
+          UPDATED=$(jq -r '.VulnerabilityDB.UpdatedAt // empty' trivy-version.json)
+          if [ -z "$UPDATED" ]; then
+            echo "::error::Could not read the Trivy vulnerability DB date, so the scan results can't be trusted"
+            exit 1
+          fi
+          AGE_H=$(( ( $(date -u +%s) - $(date -u -d "$UPDATED" +%s) ) / 3600 ))
+          echo "Vulnerability DB updated $UPDATED (${AGE_H}h ago, limit 48h)"
+          if [ "$AGE_H" -gt 48 ]; then
+            echo "::error::Trivy vulnerability DB is ${AGE_H}h old. A stale DB reports clean for everything published since."
+            exit 1
+          fi
+
+          TARGETS=$(jq '(.Results // []) | length' trivy-results.json 2>/dev/null || echo 0)
+          if [ "$TARGETS" -eq 0 ]; then
+            echo "::warning::The scan found nothing to check: no file lists exact package versions. Zero findings here does not mean no vulnerabilities."
+            {
+              echo "> [!WARNING]"
+              echo "> **Nothing was scanned.** No file in the repo lists exact package versions, so the counts below are zero because no package was checked. OS packages are only in the built image, which this scan does not cover."
+              echo ""
+            } >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Scanned $TARGETS target(s): $(jq -r '[.Results[].Target] | join(", ")' trivy-results.json)"
+          fi
+
       - name: Parse scan results
         id: scan
         run: |
@@ -591,6 +626,14 @@ jobs:
 
           # Start with required system vars
           CONFIG_VARS="APP_ENV=${{ env.ENVIRONMENT }} APP_NAME=${{ env.APP_NAME }} APP_URL=https://${{ env.DOMAIN }} AGENT_NAME=${{ env.APP_NAME }} GIT_REV=${{ github.sha }}"
+
+          # SWML_PROXY_URL_BASE is the URL the agent gives SignalWire for its
+          # webhooks, and the demos' app.json marks it required: a new app with
+          # no value is refused at push ("required env var ... has no value").
+          # Default it to the app's own URL; a repo or environment value wins.
+          if [ -z "$(echo "$MERGED" | jq -r '.SWML_PROXY_URL_BASE // empty')" ]; then
+            CONFIG_VARS="$CONFIG_VARS SWML_PROXY_URL_BASE=https://${{ env.DOMAIN }}"
+          fi
 
           # Add all merged variables
           VARCOUNT=0

@@ -1,6 +1,29 @@
 {
   "entries": [
     {
+      "id": "audit-1798670784-977787",
+      "timestamp": "2026-12-30T22:46:24Z",
+      "action": "deploy",
+      "app_name": "ginospizza",
+      "environment": "production",
+      "status": "success",
+      "actor": "Len-PGH",
+      "repository": "signalwire-demos/ginospizza",
+      "commit": {
+        "sha": "7f4cfb9",
+        "sha_full": "7f4cfb9b4bfaed503b3b6dcda9894422bcb9215b",
+        "message": "Merge pull request #3 from signalwire-demos/model/gpt-6-luna"
+      },
+      "duration": "1m 53s",
+      "url": "https://ginospizza.signalwire.io",
+      "note": "",
+      "workflow": {
+        "run_id": "52852867416",
+        "run_url": "https://github.com/signalwire-demos/ginospizza/actions/runs/52852867416"
+      },
+      "metadata": {}
+    },
+    {
       "id": "audit-1798669882-8bfb7d",
       "timestamp": "2026-12-30T22:31:22Z",
       "action": "deploy",
@@ -12322,8 +12345,8 @@
     }
   ],
   "stats": {
-    "total_deploys": 464,
-    "successful": 349,
+    "total_deploys": 465,
+    "successful": 350,
     "failed": 115
   }
 }

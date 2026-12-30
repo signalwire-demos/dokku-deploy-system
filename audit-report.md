@@ -15,6 +15,7 @@ Generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)
 
 | Time | Action | App | Environment | Status | Actor |
 |------|--------|-----|-------------|--------|-------|
+| 2026-12-30T22:27:38Z | cleanup | ginospizza-pr-3 | preview | success | Len-PGH |
 | 2026-12-30T22:18:37Z | preview | ginospizza-pr-3 | preview | success | Len-PGH |
 | 2026-12-30T22:05:11Z | preview | ginospizza-pr-3 | preview | success | Len-PGH |
 | 2026-12-30T21:52:44Z | preview | ginospizza-pr-3 | preview | success | Len-PGH |
@@ -64,7 +65,6 @@ Generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)
 | 2026-12-24T00:52:43Z | preview | coffee-shop-pr-5 | preview | success | Len-PGH |
 | 2026-12-24T00:29:00Z | preview | coffee-shop-pr-5 | preview | success | Len-PGH |
 | 2026-12-24T00:17:28Z | deploy | cinebot | production | success | Len-PGH |
-| 2026-12-24T00:15:12Z | cleanup | cinebot-pr-11 | preview | success | Len-PGH |
 
 ---
 

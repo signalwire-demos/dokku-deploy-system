@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-30T13:58:23Z",
+  "last_updated": "2026-12-30T22:31:28Z",
   "apps": [
     {
       "name": "afterhours",
@@ -273,6 +273,21 @@
         "uptime_seconds": 0,
         "response_time_ms": 305,
         "last_check": "2026-02-23T19:57:11Z"
+      }
+    },
+    {
+      "name": "ginospizza",
+      "status": "failure",
+      "environment": "production",
+      "url": "https://ginospizza.signalwire.io",
+      "last_deploy": "2026-12-30T22:31:28Z",
+      "last_deploy_by": "Len-PGH",
+      "commit_sha": "7f4cfb9b4bfaed503b3b6dcda9894422bcb9215b",
+      "uptime": {
+        "status": "unhealthy",
+        "uptime_seconds": 0,
+        "response_time_ms": 302,
+        "last_check": "2026-12-30T22:31:28Z"
       }
     }
   ]

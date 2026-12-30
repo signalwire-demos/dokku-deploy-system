@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-30T23:13:06Z",
+  "last_updated": "2026-12-30T23:28:19Z",
   "apps": [
     {
       "name": "afterhours",
@@ -150,6 +150,23 @@
       "uptime": null
     },
     {
+      "name": "ginospizza",
+      "base_app": "ginospizza",
+      "environment": "production",
+      "repo": "signalwire-demos/ginospizza",
+      "status": "running",
+      "url": "https://ginospizza.signalwire.io",
+      "last_deploy": "2026-12-30T23:13:06Z",
+      "last_deploy_by": "Len-PGH",
+      "commit_sha": "7f4cfb9b4bfaed503b3b6dcda9894422bcb9215b",
+      "uptime": {
+        "status": "healthy",
+        "uptime_seconds": 0,
+        "response_time_ms": 113,
+        "last_check": "2026-12-30T23:13:06Z"
+      }
+    },
+    {
       "name": "goair",
       "base_app": "goair",
       "environment": "production",
@@ -273,21 +290,6 @@
         "uptime_seconds": 0,
         "response_time_ms": 305,
         "last_check": "2026-02-23T19:57:11Z"
-      }
-    },
-    {
-      "name": "ginospizza",
-      "status": "success",
-      "environment": "production",
-      "url": "https://ginospizza.signalwire.io",
-      "last_deploy": "2026-12-30T23:13:06Z",
-      "last_deploy_by": "Len-PGH",
-      "commit_sha": "7f4cfb9b4bfaed503b3b6dcda9894422bcb9215b",
-      "uptime": {
-        "status": "healthy",
-        "uptime_seconds": 0,
-        "response_time_ms": 113,
-        "last_check": "2026-12-30T23:13:06Z"
       }
     }
   ]

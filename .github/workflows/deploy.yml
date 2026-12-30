@@ -267,10 +267,34 @@ jobs:
 
           TARGETS=$(jq '(.Results // []) | length' trivy-results.json 2>/dev/null || echo 0)
           if [ "$TARGETS" -eq 0 ]; then
-            echo "::warning::The scan found nothing to check: no file lists exact package versions. Zero findings here does not mean no vulnerabilities."
+            # Say why: name each dependency file and what it is missing.
+            REASONS=()
+            shopt -s nullglob
+            for f in requirements*.txt; do
+              # Trivy looks up only an exact `==1.2.3`; `===`, `==1.2.*`, `~=`
+              # and `>=` are never checked against the vulnerability DB.
+              if ! grep -qE '^[[:space:]]*[A-Za-z0-9._-]+(\[[^]]*\])?[[:space:]]*==[[:space:]]*[0-9][0-9A-Za-z.+!_-]*[[:space:]]*(;.*|#.*)?$' "$f"; then
+                RANGES=$(grep -vE '^[[:space:]]*(#|-|$)' "$f" | sed 's/[[:space:]]*#.*//' | head -3 | paste -sd, - | sed 's/,/, /g')
+                REASONS+=("$f has no exact versions (like ==1.2.3), only ranges such as ${RANGES:-none}")
+              fi
+            done
+            shopt -u nullglob
+            [ -f package.json ] && [ ! -f package-lock.json ] && [ ! -f yarn.lock ] && [ ! -f pnpm-lock.yaml ] \
+              && REASONS+=("package.json has no package-lock.json, yarn.lock or pnpm-lock.yaml")
+            [ -f Pipfile ] && [ ! -f Pipfile.lock ] && REASONS+=("Pipfile has no Pipfile.lock")
+            [ -f pyproject.toml ] && [ ! -f poetry.lock ] && [ ! -f uv.lock ] && [ ! -f pdm.lock ] \
+              && REASONS+=("pyproject.toml has no poetry.lock, uv.lock or pdm.lock")
+            [ -f Gemfile ] && [ ! -f Gemfile.lock ] && REASONS+=("Gemfile has no Gemfile.lock")
+            [ ${#REASONS[@]} -eq 0 ] && REASONS+=("no dependency file Trivy can read was found")
+            WHY=$(printf '%s; ' "${REASONS[@]}"); WHY=${WHY%; }
+
+            echo "::warning::Nothing was scanned: $WHY. Zero findings here does not mean no vulnerabilities."
             {
               echo "> [!WARNING]"
-              echo "> **Nothing was scanned.** No file in the repo lists exact package versions, so the counts below are zero because no package was checked. OS packages are only in the built image, which this scan does not cover."
+              echo "> **Nothing was scanned**, so the counts below are zero because no package was checked:"
+              for r in "${REASONS[@]}"; do echo "> - $r"; done
+              echo ">"
+              echo "> Trivy needs exact versions: pin them in requirements.txt (for example from \`pip freeze\`) or commit a lockfile. OS packages are only in the built image, which this scan does not cover."
               echo ""
             } >> "$GITHUB_STEP_SUMMARY"
           else

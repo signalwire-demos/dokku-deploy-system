@@ -1,6 +1,33 @@
 {
   "entries": [
     {
+      "id": "audit-1798666875-edbfb5",
+      "timestamp": "2026-12-30T21:41:15Z",
+      "action": "preview",
+      "app_name": "ginospizza-pr-3",
+      "environment": "preview",
+      "status": "success",
+      "actor": "Len-PGH",
+      "repository": "signalwire-demos/ginospizza",
+      "commit": {
+        "sha": "6015667",
+        "sha_full": "6015667e300e876b4c72325dcec1b7b13ecee0a6",
+        "message": ""
+      },
+      "duration": "",
+      "url": "",
+      "note": "",
+      "workflow": {
+        "run_id": "52845238979",
+        "run_url": "https://github.com/signalwire-demos/ginospizza/actions/runs/52845238979"
+      },
+      "metadata": {
+        "pr_number": "3",
+        "pr_author": "Len-PGH",
+        "repo": "signalwire-demos/ginospizza"
+      }
+    },
+    {
       "id": "audit-1798665732-5fc213",
       "timestamp": "2026-12-30T21:22:12Z",
       "action": "preview",
@@ -12165,8 +12192,8 @@
     }
   ],
   "stats": {
-    "total_deploys": 459,
-    "successful": 345,
+    "total_deploys": 460,
+    "successful": 346,
     "failed": 114
   }
 }

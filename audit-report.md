@@ -15,6 +15,7 @@ Generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)
 
 | Time | Action | App | Environment | Status | Actor |
 |------|--------|-----|-------------|--------|-------|
+| 2026-12-31T22:52:59Z | cleanup | dental-pr-6 | preview | success | Len-PGH |
 | 2026-12-31T22:50:03Z | preview | dental-pr-6 | preview | success | Len-PGH |
 | 2026-12-31T22:27:59Z | deploy | dental | production | success | Len-PGH |
 | 2026-12-31T22:26:06Z | cleanup | dental-pr-5 | preview | success | Len-PGH |
@@ -64,7 +65,6 @@ Generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)
 | 2026-12-30T22:05:11Z | preview | ginospizza-pr-3 | preview | success | Len-PGH |
 | 2026-12-30T21:52:44Z | preview | ginospizza-pr-3 | preview | success | Len-PGH |
 | 2026-12-30T21:41:15Z | preview | ginospizza-pr-3 | preview | success | Len-PGH |
-| 2026-12-30T21:22:12Z | preview | ginospizza-pr-3 | preview | success | Len-PGH |
 
 ---
 

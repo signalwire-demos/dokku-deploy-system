@@ -1,6 +1,29 @@
 {
   "entries": [
     {
+      "id": "audit-1798726359-380177",
+      "timestamp": "2026-12-31T14:12:39Z",
+      "action": "deploy",
+      "app_name": "coffee-shop",
+      "environment": "production",
+      "status": "success",
+      "actor": "briankwest",
+      "repository": "signalwire-demos/coffee-shop",
+      "commit": {
+        "sha": "1c065ab",
+        "sha_full": "1c065aba1884b3002c09863c90e3e3bd36dda927",
+        "message": "Merge pull request #5 from signalwire-demos/model/gpt-6-luna"
+      },
+      "duration": "1m 24s",
+      "url": "https://coffee-shop.signalwire.io",
+      "note": "",
+      "workflow": {
+        "run_id": "52979090104",
+        "run_url": "https://github.com/signalwire-demos/coffee-shop/actions/runs/52979090104"
+      },
+      "metadata": {}
+    },
+    {
       "id": "audit-1798725856-aaf501",
       "timestamp": "2026-12-31T14:04:16Z",
       "action": "deploy",
@@ -12506,8 +12529,8 @@
     }
   ],
   "stats": {
-    "total_deploys": 472,
-    "successful": 356,
+    "total_deploys": 473,
+    "successful": 357,
     "failed": 116
   }
 }

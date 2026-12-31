@@ -1,6 +1,29 @@
 {
   "entries": [
     {
+      "id": "audit-1798754864-ed5eae",
+      "timestamp": "2026-12-31T22:07:44Z",
+      "action": "deploy",
+      "app_name": "dental",
+      "environment": "production",
+      "status": "success",
+      "actor": "Len-PGH",
+      "repository": "signalwire-demos/dental",
+      "commit": {
+        "sha": "fbab22c",
+        "sha_full": "fbab22cd6962e6ee2396abde985f8dd1e1475e16",
+        "message": "Merge pull request #4 from signalwire-demos/swml-handler-setup"
+      },
+      "duration": "2m 1s",
+      "url": "https://dental.signalwire.io",
+      "note": "",
+      "workflow": {
+        "run_id": "53045654221",
+        "run_url": "https://github.com/signalwire-demos/dental/actions/runs/53045654221"
+      },
+      "metadata": {}
+    },
+    {
       "id": "audit-1798754743-78c9c8",
       "timestamp": "2026-12-31T22:05:43Z",
       "action": "cleanup",
@@ -13230,8 +13253,8 @@
     }
   ],
   "stats": {
-    "total_deploys": 500,
-    "successful": 380,
+    "total_deploys": 501,
+    "successful": 381,
     "failed": 120
   }
 }

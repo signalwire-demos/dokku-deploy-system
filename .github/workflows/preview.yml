@@ -331,6 +331,15 @@ jobs:
           ssh dokku apps:exists ${{ env.APP_NAME }} 2>/dev/null || \
           ssh dokku apps:create ${{ env.APP_NAME }}
 
+      # A push that is interrupted (a cancelled run, a dropped connection)
+      # leaves Dokku's deploy lock on the preview app, and every later push
+      # is refused with "currently has a deploy lock in place". deploy.yml
+      # clears a stale lock the same way. Callers' concurrency group
+      # (preview-<PR>) keeps two runs for one PR from overlapping.
+      - name: Unlock app
+        run: |
+          ssh dokku apps:unlock ${{ env.APP_NAME }} 2>/dev/null || true
+
       - name: Provision shared services
         run: |
           if [ -f ".dokku/services.yml" ]; then

@@ -6,8 +6,8 @@ Generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)
 
 | Metric | Value |
 |--------|-------|
-| Total Deployments | 474 |
-| Successful | 358 |
+| Total Deployments | 475 |
+| Successful | 359 |
 | Failed | 116 |
 | Success Rate | 75.5% |
 
@@ -15,6 +15,7 @@ Generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)
 
 | Time | Action | App | Environment | Status | Actor |
 |------|--------|-----|-------------|--------|-------|
+| 2026-12-31T14:30:28Z | deploy | ginospizza | production | success | briankwest |
 | 2026-12-31T14:21:46Z | deploy | example | production | success | briankwest |
 | 2026-12-31T14:12:39Z | deploy | coffee-shop | production | success | briankwest |
 | 2026-12-31T14:04:16Z | deploy | cinebot | production | success | briankwest |
@@ -64,7 +65,6 @@ Generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)
 | 2026-12-25T12:53:29Z | deploy | cabby | production | success | briankwest |
 | 2026-12-25T12:44:34Z | deploy | bobbystable | production | failure | briankwest |
 | 2026-12-25T12:35:45Z | deploy | blackjack | production | success | briankwest |
-| 2026-12-25T12:26:03Z | deploy | afterhours | production | success | briankwest |
 
 ---
 

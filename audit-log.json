@@ -1,6 +1,33 @@
 {
   "entries": [
     {
+      "id": "audit-1798757403-817865",
+      "timestamp": "2026-12-31T22:50:03Z",
+      "action": "preview",
+      "app_name": "dental-pr-6",
+      "environment": "preview",
+      "status": "success",
+      "actor": "Len-PGH",
+      "repository": "signalwire-demos/dental",
+      "commit": {
+        "sha": "e8cf518",
+        "sha_full": "e8cf51830188f834c9ae6c105d41c61e864dda19",
+        "message": ""
+      },
+      "duration": "",
+      "url": "",
+      "note": "",
+      "workflow": {
+        "run_id": "53050716736",
+        "run_url": "https://github.com/signalwire-demos/dental/actions/runs/53050716736"
+      },
+      "metadata": {
+        "pr_number": "6",
+        "pr_author": "Len-PGH",
+        "repo": "signalwire-demos/dental"
+      }
+    },
+    {
       "id": "audit-1798756079-1d7b91",
       "timestamp": "2026-12-31T22:27:59Z",
       "action": "deploy",
@@ -13329,8 +13356,8 @@
     }
   ],
   "stats": {
-    "total_deploys": 503,
-    "successful": 383,
+    "total_deploys": 504,
+    "successful": 384,
     "failed": 120
   }
 }

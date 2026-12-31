@@ -1,6 +1,29 @@
 {
   "entries": [
     {
+      "id": "audit-1798728548-5c7742",
+      "timestamp": "2026-12-31T14:49:08Z",
+      "action": "deploy",
+      "app_name": "holyguacamole",
+      "environment": "production",
+      "status": "success",
+      "actor": "briankwest",
+      "repository": "signalwire-demos/holyguacamole",
+      "commit": {
+        "sha": "c041676",
+        "sha_full": "c041676eb90033fc48930ae4adb9da1b3a62bbcc",
+        "message": "Merge pull request #8 from signalwire-demos/fix/io-domain-only"
+      },
+      "duration": "2m 44s",
+      "url": "https://holyguacamole.signalwire.io",
+      "note": "",
+      "workflow": {
+        "run_id": "52984317641",
+        "run_url": "https://github.com/signalwire-demos/holyguacamole/actions/runs/52984317641"
+      },
+      "metadata": {}
+    },
+    {
       "id": "audit-1798727967-93fe2d",
       "timestamp": "2026-12-31T14:39:27Z",
       "action": "deploy",
@@ -12598,8 +12621,8 @@
     }
   ],
   "stats": {
-    "total_deploys": 476,
-    "successful": 360,
+    "total_deploys": 477,
+    "successful": 361,
     "failed": 116
   }
 }

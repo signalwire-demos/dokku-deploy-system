@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-31T16:31:08Z",
+  "last_updated": "2026-12-31T20:12:06Z",
   "apps": [
     {
       "name": "afterhours",
@@ -290,6 +290,21 @@
         "uptime_seconds": 0,
         "response_time_ms": 305,
         "last_check": "2026-02-23T19:57:11Z"
+      }
+    },
+    {
+      "name": "dental",
+      "status": "success",
+      "environment": "production",
+      "url": "https://dental.signalwire.io",
+      "last_deploy": "2026-12-31T20:12:06Z",
+      "last_deploy_by": "Len-PGH",
+      "commit_sha": "d95a9018c915fffd92b8f84313d50aec5dc265ee",
+      "uptime": {
+        "status": "healthy",
+        "uptime_seconds": 0,
+        "response_time_ms": 171,
+        "last_check": "2026-12-31T20:12:06Z"
       }
     }
   ]

@@ -1,6 +1,29 @@
 {
   "entries": [
     {
+      "id": "audit-1798733273-86fe20",
+      "timestamp": "2026-12-31T16:07:53Z",
+      "action": "deploy",
+      "app_name": "santa",
+      "environment": "production",
+      "status": "success",
+      "actor": "Len-PGH",
+      "repository": "signalwire-demos/santa",
+      "commit": {
+        "sha": "a13363f",
+        "sha_full": "a13363f5938b657d1b7299f8f3d7c5dc61b3b8d5",
+        "message": ""
+      },
+      "duration": "2m 36s",
+      "url": "https://santa.signalwire.io",
+      "note": "",
+      "workflow": {
+        "run_id": "52994302448",
+        "run_url": "https://github.com/signalwire-demos/santa/actions/runs/52994302448"
+      },
+      "metadata": {}
+    },
+    {
       "id": "audit-1798732879-8b8288",
       "timestamp": "2026-12-31T16:01:19Z",
       "action": "deploy",
@@ -12836,8 +12859,8 @@
     }
   ],
   "stats": {
-    "total_deploys": 486,
-    "successful": 369,
+    "total_deploys": 487,
+    "successful": 370,
     "failed": 117
   }
 }

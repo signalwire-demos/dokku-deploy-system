@@ -671,7 +671,11 @@ jobs:
           for key in $(echo "$MERGED" | jq -r 'keys[]'); do
             value=$(echo "$MERGED" | jq -r --arg k "$key" '.[$k]')
             if [ -n "$value" ]; then
-              PAIRS+=("$key=$(printf '%s' "$value" | base64 -w0)")
+              # GitHub masks a secret only in its literal form, so mask the
+              # encoded form too in case an error ever prints it.
+              enc=$(printf '%s' "$value" | base64 -w0)
+              echo "::add-mask::$enc"
+              PAIRS+=("$key=$enc")
               VARCOUNT=$((VARCOUNT + 1))
             fi
           done

@@ -1,6 +1,29 @@
 {
   "entries": [
     {
+      "id": "audit-1798748696-bc2c05",
+      "timestamp": "2026-12-31T20:24:56Z",
+      "action": "deploy",
+      "app_name": "dental",
+      "environment": "production",
+      "status": "success",
+      "actor": "Len-PGH",
+      "repository": "signalwire-demos/dental",
+      "commit": {
+        "sha": "45d81a7",
+        "sha_full": "45d81a7602c927dd0f8c6381e0f3a928d4672555",
+        "message": "Merge pull request #2 from no-hup/fix/drop-past-slots"
+      },
+      "duration": "2m 6s",
+      "url": "https://dental.signalwire.io",
+      "note": "",
+      "workflow": {
+        "run_id": "53032533553",
+        "run_url": "https://github.com/signalwire-demos/dental/actions/runs/53032533553"
+      },
+      "metadata": {}
+    },
+    {
       "id": "audit-1798747921-267f55",
       "timestamp": "2026-12-31T20:12:01Z",
       "action": "deploy",
@@ -13085,8 +13108,8 @@
     }
   ],
   "stats": {
-    "total_deploys": 495,
-    "successful": 376,
+    "total_deploys": 496,
+    "successful": 377,
     "failed": 119
   }
 }

@@ -1,6 +1,29 @@
 {
   "entries": [
     {
+      "id": "audit-1798756079-1d7b91",
+      "timestamp": "2026-12-31T22:27:59Z",
+      "action": "deploy",
+      "app_name": "dental",
+      "environment": "production",
+      "status": "success",
+      "actor": "Len-PGH",
+      "repository": "signalwire-demos/dental",
+      "commit": {
+        "sha": "16b3826",
+        "sha_full": "16b38266756721c785a8cf53133e1c64d16c5a07",
+        "message": "Merge pull request #5 from signalwire-demos/attach-phone-number"
+      },
+      "duration": "2m 8s",
+      "url": "https://dental.signalwire.io",
+      "note": "",
+      "workflow": {
+        "run_id": "53048115530",
+        "run_url": "https://github.com/signalwire-demos/dental/actions/runs/53048115530"
+      },
+      "metadata": {}
+    },
+    {
       "id": "audit-1798755966-d45254",
       "timestamp": "2026-12-31T22:26:06Z",
       "action": "cleanup",
@@ -13306,8 +13329,8 @@
     }
   ],
   "stats": {
-    "total_deploys": 502,
-    "successful": 382,
+    "total_deploys": 503,
+    "successful": 383,
     "failed": 120
   }
 }

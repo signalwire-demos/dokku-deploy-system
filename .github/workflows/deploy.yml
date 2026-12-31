@@ -844,6 +844,7 @@ jobs:
         id: custom_domains
         run: |
           DOMAINS_ADDED="false"
+          NEWLY_ADDED=""
           if [ -f ".dokku/config.yml" ]; then
             # Check for custom_domains in config
             CUSTOM_DOMAINS=$(yq e '.custom_domains[]' .dokku/config.yml 2>/dev/null || echo "")
@@ -868,6 +869,7 @@ jobs:
                 # the SSL re-issue for new custom domains never triggered.
                 if ssh dokku domains:add ${{ env.APP_NAME }} "$DOMAIN" 2>&1 | grep -qi "added"; then
                   DOMAINS_ADDED="true"
+                  NEWLY_ADDED="$NEWLY_ADDED $DOMAIN"
                   echo "  ✓ Added new domain"
                 else
                   echo "  (domain already configured)"
@@ -875,6 +877,56 @@ jobs:
               done
 
               echo "═══════════════════════════════════════════════════════"
+
+              # domains:add lists the name on the app, but the app's nginx
+              # config was not rebuilt with it: plain http to the name got the
+              # server's default "Welcome to nginx!" page, so Let's Encrypt's
+              # HTTP-01 check failed and took the whole certificate (and the
+              # deploy) down with it. Rebuild, then check each name before
+              # asking for a certificate.
+              ssh dokku proxy:build-config ${{ env.APP_NAME }}
+              echo "nginx server_name lines for ${{ env.APP_NAME }}:"
+              ssh dokku nginx:show-config ${{ env.APP_NAME }} 2>/dev/null \
+                | grep -E '^[[:space:]]*server_name' | sort -u || true
+
+              HEALTH_PATH="${{ inputs.health_check_path }}"
+              [ -z "$HEALTH_PATH" ] && HEALTH_PATH="/health"
+              UNROUTED=""
+              for DOMAIN in $ALL_DOMAINS; do
+                # The app answers its own name with its health page, or (once
+                # SSL is on) a redirect to https on the same name. The default
+                # site has no health page.
+                RESULT=$(curl -s -m 10 -o /dev/null -w '%{http_code} %{redirect_url}' "http://$DOMAIN$HEALTH_PATH" || true)
+                case "$RESULT" in
+                  "200 "*|"301 https://$DOMAIN"*|"302 https://$DOMAIN"*|"307 https://$DOMAIN"*|"308 https://$DOMAIN"*)
+                    echo "  ✓ $DOMAIN reaches the app"
+                    ;;
+                  *)
+                    echo "::warning::$DOMAIN does not reach ${{ env.APP_NAME }} over http (got: ${RESULT:-no answer}). Leaving it off this deploy's certificate so the other names still get one."
+                    UNROUTED="$UNROUTED $DOMAIN"
+                    ;;
+                esac
+              done
+
+              if [ -n "$UNROUTED" ]; then
+                for DOMAIN in $UNROUTED; do
+                  ssh dokku domains:remove ${{ env.APP_NAME }} "$DOMAIN" || true
+                done
+                # Re-issue the certificate only if a new name is still on it.
+                DOMAINS_ADDED="false"
+                for DOMAIN in $NEWLY_ADDED; do
+                  case " $UNROUTED " in *" $DOMAIN "*) ;; *) DOMAINS_ADDED="true" ;; esac
+                done
+                {
+                  echo "### Custom domains left off the certificate"
+                  echo ""
+                  echo "These names were in \`.dokku/config.yml\` but plain http to them did not reach the app, so Let's Encrypt could not have verified them:"
+                  echo ""
+                  for DOMAIN in $UNROUTED; do echo "- \`$DOMAIN\`"; done
+                  echo ""
+                  echo "Check the name's DNS points at the Dokku host. The next deploy tries them again."
+                } >> "$GITHUB_STEP_SUMMARY"
+              fi
             fi
           fi
           echo "domains_added=$DOMAINS_ADDED" >> $GITHUB_OUTPUT

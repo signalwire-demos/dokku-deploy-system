@@ -1,12 +1,12 @@
 {
-  "last_updated": "2026-12-31T23:19:37Z",
+  "last_updated": "2026-12-31T23:22:19Z",
   "apps": [
     {
       "name": "afterhours",
       "base_app": "afterhours",
       "environment": "production",
       "repo": "signalwire-demos/afterhours",
-      "status": "success",
+      "status": "running",
       "url": "https://afterhours.signalwire.io",
       "last_deploy": "2026-12-31T13:19:06Z",
       "last_deploy_by": "briankwest",
@@ -23,7 +23,7 @@
       "base_app": "blackjack",
       "environment": "production",
       "repo": "signalwire-demos/blackjack",
-      "status": "success",
+      "status": "running",
       "url": "https://blackjack.signalwire.io",
       "last_deploy": "2026-12-31T16:31:08Z",
       "last_deploy_by": "Len-PGH",
@@ -40,7 +40,7 @@
       "base_app": "bobbystable",
       "environment": "production",
       "repo": "signalwire-demos/bobbystable",
-      "status": "success",
+      "status": "running",
       "url": "https://bobbystable.signalwire.io",
       "last_deploy": "2026-12-31T16:01:26Z",
       "last_deploy_by": "Len-PGH",
@@ -57,7 +57,7 @@
       "base_app": "cabby",
       "environment": "production",
       "repo": null,
-      "status": "success",
+      "status": "running",
       "url": "https://cabby.signalwire.io",
       "last_deploy": "2026-12-31T13:46:02Z",
       "last_deploy_by": "briankwest",
@@ -74,7 +74,7 @@
       "base_app": "chess",
       "environment": "production",
       "repo": null,
-      "status": "success",
+      "status": "running",
       "url": "https://chess.signalwire.io",
       "last_deploy": "2026-12-31T13:54:09Z",
       "last_deploy_by": "briankwest",
@@ -91,7 +91,7 @@
       "base_app": "cinebot",
       "environment": "production",
       "repo": "signalwire-demos/cinebot",
-      "status": "success",
+      "status": "running",
       "url": "https://cinebot.signalwire.io",
       "last_deploy": "2026-12-31T14:04:21Z",
       "last_deploy_by": "briankwest",
@@ -108,7 +108,7 @@
       "base_app": "coffee-shop",
       "environment": "production",
       "repo": null,
-      "status": "success",
+      "status": "running",
       "url": "https://coffee-shop.signalwire.io",
       "last_deploy": "2026-12-31T14:12:42Z",
       "last_deploy_by": "briankwest",
@@ -121,11 +121,28 @@
       }
     },
     {
+      "name": "dental",
+      "base_app": "dental",
+      "environment": "production",
+      "repo": "signalwire-demos/dental",
+      "status": "running",
+      "url": "https://dental.signalwire.io",
+      "last_deploy": "2026-12-31T23:19:37Z",
+      "last_deploy_by": "Len-PGH",
+      "commit_sha": "e711aae53fec1d9f186a2d32805cca1e231651be",
+      "uptime": {
+        "status": "healthy",
+        "uptime_seconds": 0,
+        "response_time_ms": 322,
+        "last_check": "2026-12-31T23:19:37Z"
+      }
+    },
+    {
       "name": "example",
       "base_app": "example",
       "environment": "production",
       "repo": "signalwire-demos/example",
-      "status": "success",
+      "status": "running",
       "url": "https://example.signalwire.io",
       "last_deploy": "2026-12-31T14:21:46Z",
       "last_deploy_by": "briankwest",
@@ -154,7 +171,7 @@
       "base_app": "ginospizza",
       "environment": "production",
       "repo": "signalwire-demos/ginospizza",
-      "status": "success",
+      "status": "running",
       "url": "https://ginospizza.signalwire.io",
       "last_deploy": "2026-12-31T14:30:34Z",
       "last_deploy_by": "briankwest",
@@ -171,7 +188,7 @@
       "base_app": "goair",
       "environment": "production",
       "repo": null,
-      "status": "success",
+      "status": "running",
       "url": "https://goair.signalwire.io",
       "last_deploy": "2026-12-31T14:39:36Z",
       "last_deploy_by": "briankwest",
@@ -188,7 +205,7 @@
       "base_app": "holyguacamole",
       "environment": "production",
       "repo": "signalwire-demos/holyguacamole",
-      "status": "success",
+      "status": "running",
       "url": "https://holyguacamole.signalwire.io",
       "last_deploy": "2026-12-31T14:49:10Z",
       "last_deploy_by": "briankwest",
@@ -199,6 +216,18 @@
         "response_time_ms": 431,
         "last_check": "2026-12-31T14:49:10Z"
       }
+    },
+    {
+      "name": "housecall-pr-2",
+      "base_app": "housecall",
+      "environment": "preview",
+      "repo": null,
+      "status": "running",
+      "url": null,
+      "last_deploy": null,
+      "last_deploy_by": null,
+      "commit_sha": null,
+      "uptime": null
     },
     {
       "name": "marketing-demos",
@@ -234,7 +263,7 @@
       "base_app": "santa",
       "environment": "production",
       "repo": "signalwire-demos/santa",
-      "status": "success",
+      "status": "running",
       "url": "https://santa.signalwire.io",
       "last_deploy": "2026-12-31T16:07:40Z",
       "last_deploy_by": "Len-PGH",
@@ -251,7 +280,7 @@
       "base_app": "techtarot",
       "environment": "production",
       "repo": "signalwire-demos/techtarot",
-      "status": "success",
+      "status": "running",
       "url": "https://techtarot.signalwire.io",
       "last_deploy": "2026-12-31T16:00:58Z",
       "last_deploy_by": "Len-PGH",
@@ -290,21 +319,6 @@
         "uptime_seconds": 0,
         "response_time_ms": 305,
         "last_check": "2026-02-23T19:57:11Z"
-      }
-    },
-    {
-      "name": "dental",
-      "status": "success",
-      "environment": "production",
-      "url": "https://dental.signalwire.io",
-      "last_deploy": "2026-12-31T23:19:37Z",
-      "last_deploy_by": "Len-PGH",
-      "commit_sha": "e711aae53fec1d9f186a2d32805cca1e231651be",
-      "uptime": {
-        "status": "healthy",
-        "uptime_seconds": 0,
-        "response_time_ms": 322,
-        "last_check": "2026-12-31T23:19:37Z"
       }
     }
   ]

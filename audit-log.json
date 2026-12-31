@@ -1,6 +1,29 @@
 {
   "entries": [
     {
+      "id": "audit-1798759184-f1bdf7",
+      "timestamp": "2026-12-31T23:19:44Z",
+      "action": "deploy",
+      "app_name": "dental",
+      "environment": "production",
+      "status": "success",
+      "actor": "Len-PGH",
+      "repository": "signalwire-demos/dental",
+      "commit": {
+        "sha": "e711aae",
+        "sha_full": "e711aae53fec1d9f186a2d32805cca1e231651be",
+        "message": "Merge pull request #7 from signalwire-demos/carry-call-data"
+      },
+      "duration": "1m 53s",
+      "url": "https://dental.signalwire.io",
+      "note": "",
+      "workflow": {
+        "run_id": "53054150160",
+        "run_url": "https://github.com/signalwire-demos/dental/actions/runs/53054150160"
+      },
+      "metadata": {}
+    },
+    {
       "id": "audit-1798759055-b12da8",
       "timestamp": "2026-12-31T23:17:35Z",
       "action": "cleanup",
@@ -13485,8 +13508,8 @@
     }
   ],
   "stats": {
-    "total_deploys": 507,
-    "successful": 386,
+    "total_deploys": 508,
+    "successful": 387,
     "failed": 121
   }
 }

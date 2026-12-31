@@ -1,6 +1,29 @@
 {
   "entries": [
     {
+      "id": "audit-1798725856-aaf501",
+      "timestamp": "2026-12-31T14:04:16Z",
+      "action": "deploy",
+      "app_name": "cinebot",
+      "environment": "production",
+      "status": "success",
+      "actor": "briankwest",
+      "repository": "signalwire-demos/cinebot",
+      "commit": {
+        "sha": "1e07744",
+        "sha_full": "1e0774464f5a978827992273aca45cbeb7d6d7ba",
+        "message": "Move to gpt-6-luna, and answer more of what callers ask (#11)"
+      },
+      "duration": "1m 57s",
+      "url": "https://cinebot.signalwire.io",
+      "note": "",
+      "workflow": {
+        "run_id": "52977841530",
+        "run_url": "https://github.com/signalwire-demos/cinebot/actions/runs/52977841530"
+      },
+      "metadata": {}
+    },
+    {
       "id": "audit-1798725234-e06c09",
       "timestamp": "2026-12-31T13:53:54Z",
       "action": "deploy",
@@ -12483,8 +12506,8 @@
     }
   ],
   "stats": {
-    "total_deploys": 471,
-    "successful": 355,
+    "total_deploys": 472,
+    "successful": 356,
     "failed": 116
   }
 }

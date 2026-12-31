@@ -6,15 +6,16 @@ Generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)
 
 | Metric | Value |
 |--------|-------|
-| Total Deployments | 471 |
-| Successful | 355 |
+| Total Deployments | 472 |
+| Successful | 356 |
 | Failed | 116 |
-| Success Rate | 75.3% |
+| Success Rate | 75.4% |
 
 ## Recent Activity (Last 50)
 
 | Time | Action | App | Environment | Status | Actor |
 |------|--------|-----|-------------|--------|-------|
+| 2026-12-31T14:04:16Z | deploy | cinebot | production | success | briankwest |
 | 2026-12-31T13:53:54Z | deploy | chess | production | success | briankwest |
 | 2026-12-31T13:45:55Z | deploy | cabby | production | success | briankwest |
 | 2026-12-31T13:36:56Z | deploy | bobbystable | production | failure | briankwest |
@@ -64,7 +65,6 @@ Generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)
 | 2026-12-25T12:26:03Z | deploy | afterhours | production | success | briankwest |
 | 2026-12-24T17:14:38Z | preview | holyguacamole-pr-7 | preview | success | Len-PGH |
 | 2026-12-24T16:58:42Z | preview | holyguacamole-pr-7 | preview | success | Len-PGH |
-| 2026-12-24T01:30:08Z | deploy | coffee-shop | production | success | Len-PGH |
 
 ---
 

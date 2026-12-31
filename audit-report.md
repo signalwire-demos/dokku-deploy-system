@@ -15,6 +15,7 @@ Generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)
 
 | Time | Action | App | Environment | Status | Actor |
 |------|--------|-----|-------------|--------|-------|
+| 2026-12-31T22:05:43Z | cleanup | dental-pr-4 | preview | success | Len-PGH |
 | 2026-12-31T22:04:06Z | preview | dental-pr-4 | preview | success | Len-PGH |
 | 2026-12-31T21:32:25Z | deploy | dental | production | success | Len-PGH |
 | 2026-12-31T21:07:17Z | deploy | dental | production | failure | Len-PGH |
@@ -64,7 +65,6 @@ Generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)
 | 2026-12-29T21:01:22Z | deploy | bobbystable | production | failure | Len-PGH |
 | 2026-12-29T20:58:41Z | cleanup | bobbystable-pr-4 | preview | success | Len-PGH |
 | 2026-12-28T22:43:58Z | preview | bobbystable-pr-4 | preview | success | Len-PGH |
-| 2026-12-28T22:43:54Z | preview | example-pr-4 | preview | success | Len-PGH |
 
 ---
 

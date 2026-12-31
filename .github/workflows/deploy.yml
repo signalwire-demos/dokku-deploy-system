@@ -845,6 +845,7 @@ jobs:
         run: |
           DOMAINS_ADDED="false"
           NEWLY_ADDED=""
+          ROUTED=""
           if [ -f ".dokku/config.yml" ]; then
             # Check for custom_domains in config
             CUSTOM_DOMAINS=$(yq e '.custom_domains[]' .dokku/config.yml 2>/dev/null || echo "")
@@ -900,6 +901,7 @@ jobs:
                 case "$RESULT" in
                   "200 "*|"301 https://$DOMAIN"*|"302 https://$DOMAIN"*|"307 https://$DOMAIN"*|"308 https://$DOMAIN"*)
                     echo "  ✓ $DOMAIN reaches the app"
+                    ROUTED="$ROUTED $DOMAIN"
                     ;;
                   *)
                     echo "::warning::$DOMAIN does not reach ${{ env.APP_NAME }} over http (got: ${RESULT:-no answer}). Leaving it off this deploy's certificate so the other names still get one."
@@ -930,6 +932,7 @@ jobs:
             fi
           fi
           echo "domains_added=$DOMAINS_ADDED" >> $GITHUB_OUTPUT
+          echo "routed=$ROUTED" >> "$GITHUB_OUTPUT"
 
       - name: Enable SSL
         timeout-minutes: 3
@@ -937,13 +940,33 @@ jobs:
           # Enable SSL - must be done before health check
           # Note: letsencrypt:active outputs "true"/"false" - check output, not exit code
           SSL_STATUS=$(ssh dokku letsencrypt:active ${{ env.APP_NAME }} 2>/dev/null || echo "false")
-          DOMAINS_ADDED="${{ steps.custom_domains.outputs.domains_added }}"
 
-          if [ "$SSL_STATUS" = "true" ] && [ "$DOMAINS_ADDED" != "true" ]; then
-            echo "SSL already active"
+          # "Configure domains" resets the app to its primary domain on every
+          # deploy, so its custom domains always come back as newly added.
+          # Re-issuing on that alone asked Let's Encrypt for a new certificate
+          # on every deploy of an app with a custom domain, which runs into the
+          # limit of 5 certificates a week for the same names. Re-issue only
+          # when the certificate being served does not cover every name, or
+          # expires within 30 days.
+          COVERED="true"
+          if [ "$SSL_STATUS" = "true" ]; then
+            for NAME in ${{ env.DOMAIN }} ${{ steps.custom_domains.outputs.routed }}; do
+              if echo | timeout 15 openssl s_client -connect "$NAME:443" -servername "$NAME" \
+                   -verify_hostname "$NAME" -verify_return_error 2>/dev/null \
+                 | openssl x509 -noout -checkend 2592000 >/dev/null 2>&1; then
+                echo "  ✓ $NAME: certificate valid for this name for 30+ days"
+              else
+                echo "  ✗ $NAME: certificate missing, not valid for this name, or expiring within 30 days"
+                COVERED="false"
+              fi
+            done
+          fi
+
+          if [ "$SSL_STATUS" = "true" ] && [ "$COVERED" = "true" ]; then
+            echo "SSL already active and the certificate covers every name"
           else
-            if [ "$SSL_STATUS" = "true" ] && [ "$DOMAINS_ADDED" = "true" ]; then
-              echo "Re-enabling SSL to get certs for new custom domains..."
+            if [ "$SSL_STATUS" = "true" ]; then
+              echo "Re-issuing the certificate so it covers every name..."
             else
               echo "Enabling Let's Encrypt SSL..."
             fi

@@ -1,6 +1,29 @@
 {
   "entries": [
     {
+      "id": "audit-1798747921-267f55",
+      "timestamp": "2026-12-31T20:12:01Z",
+      "action": "deploy",
+      "app_name": "dental",
+      "environment": "production",
+      "status": "success",
+      "actor": "Len-PGH",
+      "repository": "signalwire-demos/dental",
+      "commit": {
+        "sha": "d95a901",
+        "sha_full": "d95a9018c915fffd92b8f84313d50aec5dc265ee",
+        "message": "Merge pull request #3 from signalwire-demos/model/gpt-6-luna"
+      },
+      "duration": "2m 28s",
+      "url": "https://dental.signalwire.io",
+      "note": "",
+      "workflow": {
+        "run_id": "53030753873",
+        "run_url": "https://github.com/signalwire-demos/dental/actions/runs/53030753873"
+      },
+      "metadata": {}
+    },
+    {
       "id": "audit-1798747755-e562e5",
       "timestamp": "2026-12-31T20:09:15Z",
       "action": "cleanup",
@@ -13062,8 +13085,8 @@
     }
   ],
   "stats": {
-    "total_deploys": 494,
-    "successful": 375,
+    "total_deploys": 495,
+    "successful": 376,
     "failed": 119
   }
 }

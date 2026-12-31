@@ -6,15 +6,16 @@ Generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)
 
 | Metric | Value |
 |--------|-------|
-| Total Deployments | 482 |
+| Total Deployments | 483 |
 | Successful | 366 |
-| Failed | 116 |
-| Success Rate | 75.9% |
+| Failed | 117 |
+| Success Rate | 75.7% |
 
 ## Recent Activity (Last 50)
 
 | Time | Action | App | Environment | Status | Actor |
 |------|--------|-----|-------------|--------|-------|
+| 2026-12-31T16:00:17Z | deploy | santa | production | failure | Len-PGH |
 | 2026-12-31T15:50:04Z | deploy | bobbystable | production | success | briankwest |
 | 2026-12-31T15:27:23Z | preview | housecall-pr-2 | preview | success | Len-PGH |
 | 2026-12-31T15:14:51Z | deploy | techtarot | production | success | briankwest |
@@ -64,7 +65,6 @@ Generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)
 | 2026-12-25T14:12:30Z | deploy | techtarot | production | success | briankwest |
 | 2026-12-25T14:03:15Z | deploy | santa | production | success | briankwest |
 | 2026-12-25T13:47:06Z | deploy | holyguacamole | production | failure | briankwest |
-| 2026-12-25T13:37:32Z | deploy | goair | production | success | briankwest |
 
 ---
 

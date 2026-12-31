@@ -6,15 +6,16 @@ Generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)
 
 | Metric | Value |
 |--------|-------|
-| Total Deployments | 499 |
-| Successful | 379 |
+| Total Deployments | 500 |
+| Successful | 380 |
 | Failed | 120 |
-| Success Rate | 75.9% |
+| Success Rate | 76.0% |
 
 ## Recent Activity (Last 50)
 
 | Time | Action | App | Environment | Status | Actor |
 |------|--------|-----|-------------|--------|-------|
+| 2026-12-31T22:04:06Z | preview | dental-pr-4 | preview | success | Len-PGH |
 | 2026-12-31T21:32:25Z | deploy | dental | production | success | Len-PGH |
 | 2026-12-31T21:07:17Z | deploy | dental | production | failure | Len-PGH |
 | 2026-12-31T21:02:11Z | deploy | dental | production | success | Len-PGH |
@@ -64,7 +65,6 @@ Generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)
 | 2026-12-29T20:58:41Z | cleanup | bobbystable-pr-4 | preview | success | Len-PGH |
 | 2026-12-28T22:43:58Z | preview | bobbystable-pr-4 | preview | success | Len-PGH |
 | 2026-12-28T22:43:54Z | preview | example-pr-4 | preview | success | Len-PGH |
-| 2026-12-28T22:32:20Z | preview | bobbystable-pr-4 | preview | success | Len-PGH |
 
 ---
 

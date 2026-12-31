@@ -1,6 +1,33 @@
 {
   "entries": [
     {
+      "id": "audit-1798730843-c97c9d",
+      "timestamp": "2026-12-31T15:27:23Z",
+      "action": "preview",
+      "app_name": "housecall-pr-2",
+      "environment": "preview",
+      "status": "success",
+      "actor": "Len-PGH",
+      "repository": "signalwire-demos/housecall",
+      "commit": {
+        "sha": "b9db851",
+        "sha_full": "b9db851e620b7f1c5cec01c3f87150ba7b43af74",
+        "message": ""
+      },
+      "duration": "",
+      "url": "",
+      "note": "",
+      "workflow": {
+        "run_id": "52990154269",
+        "run_url": "https://github.com/signalwire-demos/housecall/actions/runs/52990154269"
+      },
+      "metadata": {
+        "pr_number": "2",
+        "pr_author": "Len-PGH",
+        "repo": "signalwire-demos/housecall"
+      }
+    },
+    {
       "id": "audit-1798730091-40fbdb",
       "timestamp": "2026-12-31T15:14:51Z",
       "action": "deploy",
@@ -12694,8 +12721,8 @@
     }
   ],
   "stats": {
-    "total_deploys": 480,
-    "successful": 364,
+    "total_deploys": 481,
+    "successful": 365,
     "failed": 116
   }
 }

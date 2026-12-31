@@ -6,8 +6,8 @@ Generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)
 
 | Metric | Value |
 |--------|-------|
-| Total Deployments | 480 |
-| Successful | 364 |
+| Total Deployments | 481 |
+| Successful | 365 |
 | Failed | 116 |
 | Success Rate | 75.8% |
 
@@ -15,6 +15,7 @@ Generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)
 
 | Time | Action | App | Environment | Status | Actor |
 |------|--------|-----|-------------|--------|-------|
+| 2026-12-31T15:27:23Z | preview | housecall-pr-2 | preview | success | Len-PGH |
 | 2026-12-31T15:14:51Z | deploy | techtarot | production | success | briankwest |
 | 2026-12-31T15:06:11Z | deploy | santa | production | success | briankwest |
 | 2026-12-31T15:05:19Z | preview | housecall-pr-2 | preview | success | Len-PGH |
@@ -64,7 +65,6 @@ Generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)
 | 2026-12-25T13:47:06Z | deploy | holyguacamole | production | failure | briankwest |
 | 2026-12-25T13:37:32Z | deploy | goair | production | success | briankwest |
 | 2026-12-25T13:28:53Z | deploy | example | production | success | briankwest |
-| 2026-12-25T13:19:37Z | deploy | coffee-shop | production | success | briankwest |
 
 ---
 

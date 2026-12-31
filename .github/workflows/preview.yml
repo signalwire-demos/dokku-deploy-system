@@ -496,18 +496,30 @@ jobs:
           CONFIG_VARS="APP_ENV=preview APP_NAME=${{ env.APP_NAME }} APP_URL=https://$DOMAIN SWML_PROXY_URL_BASE=https://$DOMAIN"
           CONFIG_VARS="$CONFIG_VARS AGENT_NAME=${{ env.APP_NAME }} PR_NUMBER=${{ env.PR_NUMBER }} GIT_REV=${{ env.HEAD_SHA }}"
 
-          # Add all merged variables
+          # Add all merged variables. Every value is sent base64-encoded
+          # (config:set --encoded): the command crosses SSH as one string,
+          # so a raw space, quote or $ in a value splits it ("Invalid env
+          # pair", "unmatched single quote") and the whole config:set fails.
           VARCOUNT=0
+          PAIRS=()
+          for pair in $CONFIG_VARS; do
+            PAIRS+=("${pair%%=*}=$(printf '%s' "${pair#*=}" | base64 -w0)")
+          done
           for key in $(echo "$MERGED" | jq -r 'keys[]'); do
             case " $PREVIEW_OWN " in *" $key "*) continue ;; esac
             value=$(echo "$MERGED" | jq -r --arg k "$key" '.[$k]')
             if [ -n "$value" ]; then
-              CONFIG_VARS="$CONFIG_VARS $key=$value"
+              PAIRS+=("$key=$(printf '%s' "$value" | base64 -w0)")
               VARCOUNT=$((VARCOUNT + 1))
             fi
           done
 
-          ssh dokku config:set --no-restart ${{ env.APP_NAME }} $CONFIG_VARS > /dev/null
+          # config:clear above already emptied the app, so a failure here
+          # leaves it with no config at all: fail the deploy, not just warn.
+          if ! ssh dokku config:set --encoded --no-restart ${{ env.APP_NAME }} "${PAIRS[@]}" > /dev/null; then
+            echo "::error::dokku config:set failed; the app has no environment variables until this is fixed"
+            exit 1
+          fi
 
           echo "Environment variables set ($VARCOUNT vars + 7 system vars)"
 

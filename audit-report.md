@@ -6,15 +6,16 @@ Generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)
 
 | Metric | Value |
 |--------|-------|
-| Total Deployments | 506 |
-| Successful | 385 |
+| Total Deployments | 507 |
+| Successful | 386 |
 | Failed | 121 |
-| Success Rate | 76.0% |
+| Success Rate | 76.1% |
 
 ## Recent Activity (Last 50)
 
 | Time | Action | App | Environment | Status | Actor |
 |------|--------|-----|-------------|--------|-------|
+| 2026-12-31T23:16:17Z | preview | dental-pr-7 | preview | success | Len-PGH |
 | 2026-12-31T23:11:29Z | preview | dental-pr-7 | preview | failure | Len-PGH |
 | 2026-12-31T22:55:15Z | deploy | dental | production | success | Len-PGH |
 | 2026-12-31T22:52:59Z | cleanup | dental-pr-6 | preview | success | Len-PGH |
@@ -64,7 +65,6 @@ Generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)
 | 2026-12-30T22:31:22Z | deploy | ginospizza | production | failure | Len-PGH |
 | 2026-12-30T22:27:38Z | cleanup | ginospizza-pr-3 | preview | success | Len-PGH |
 | 2026-12-30T22:18:37Z | preview | ginospizza-pr-3 | preview | success | Len-PGH |
-| 2026-12-30T22:05:11Z | preview | ginospizza-pr-3 | preview | success | Len-PGH |
 
 ---
 

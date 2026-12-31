@@ -1,6 +1,29 @@
 {
   "entries": [
     {
+      "id": "audit-1798732204-8ff081",
+      "timestamp": "2026-12-31T15:50:04Z",
+      "action": "deploy",
+      "app_name": "bobbystable",
+      "environment": "production",
+      "status": "success",
+      "actor": "briankwest",
+      "repository": "signalwire-demos/bobbystable",
+      "commit": {
+        "sha": "324ee05",
+        "sha_full": "324ee0565a5ed43a92276b12733ba312e8c9acf1",
+        "message": "Pin gpt-6-luna and move booking checks into code (#4)"
+      },
+      "duration": "2m 49s",
+      "url": "https://bobbystable.signalwire.io",
+      "note": "",
+      "workflow": {
+        "run_id": "52973890347",
+        "run_url": "https://github.com/signalwire-demos/bobbystable/actions/runs/52973890347"
+      },
+      "metadata": {}
+    },
+    {
       "id": "audit-1798730843-c97c9d",
       "timestamp": "2026-12-31T15:27:23Z",
       "action": "preview",
@@ -12721,8 +12744,8 @@
     }
   ],
   "stats": {
-    "total_deploys": 481,
-    "successful": 365,
+    "total_deploys": 482,
+    "successful": 366,
     "failed": 116
   }
 }

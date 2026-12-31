@@ -1,6 +1,29 @@
 {
   "entries": [
     {
+      "id": "audit-1798729571-c56127",
+      "timestamp": "2026-12-31T15:06:11Z",
+      "action": "deploy",
+      "app_name": "santa",
+      "environment": "production",
+      "status": "success",
+      "actor": "briankwest",
+      "repository": "signalwire-demos/santa",
+      "commit": {
+        "sha": "858fbba",
+        "sha_full": "858fbba0c7c7ebec1d29121c76a4cf94b68f96f3",
+        "message": ""
+      },
+      "duration": "2m 31s",
+      "url": "https://santa.signalwire.io",
+      "note": "",
+      "workflow": {
+        "run_id": "52986811802",
+        "run_url": "https://github.com/signalwire-demos/santa/actions/runs/52986811802"
+      },
+      "metadata": {}
+    },
+    {
       "id": "audit-1798729519-453e77",
       "timestamp": "2026-12-31T15:05:19Z",
       "action": "preview",
@@ -12648,8 +12671,8 @@
     }
   ],
   "stats": {
-    "total_deploys": 478,
-    "successful": 362,
+    "total_deploys": 479,
+    "successful": 363,
     "failed": 116
   }
 }

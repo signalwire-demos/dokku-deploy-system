@@ -1,6 +1,29 @@
 {
   "entries": [
     {
+      "id": "audit-1798723678-93b7f2",
+      "timestamp": "2026-12-31T13:27:58Z",
+      "action": "deploy",
+      "app_name": "blackjack",
+      "environment": "production",
+      "status": "success",
+      "actor": "briankwest",
+      "repository": "signalwire-demos/blackjack",
+      "commit": {
+        "sha": "87d65f3",
+        "sha_full": "87d65f30a3989da31cfa2f8660e631a3316fc343",
+        "message": "Merge pull request #10 from signalwire-demos/use-io-domain-only"
+      },
+      "duration": "1m 57s",
+      "url": "https://blackjack.signalwire.io",
+      "note": "",
+      "workflow": {
+        "run_id": "52972587223",
+        "run_url": "https://github.com/signalwire-demos/blackjack/actions/runs/52972587223"
+      },
+      "metadata": {}
+    },
+    {
       "id": "audit-1798723136-82af40",
       "timestamp": "2026-12-31T13:18:56Z",
       "action": "deploy",
@@ -12391,8 +12414,8 @@
     }
   ],
   "stats": {
-    "total_deploys": 467,
-    "successful": 352,
+    "total_deploys": 468,
+    "successful": 353,
     "failed": 115
   }
 }

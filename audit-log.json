@@ -1,6 +1,29 @@
 {
   "entries": [
     {
+      "id": "audit-1798724755-f616bb",
+      "timestamp": "2026-12-31T13:45:55Z",
+      "action": "deploy",
+      "app_name": "cabby",
+      "environment": "production",
+      "status": "success",
+      "actor": "briankwest",
+      "repository": "signalwire-demos/cabby",
+      "commit": {
+        "sha": "66b2ae9",
+        "sha_full": "66b2ae9a6d4550763fa0feacbbd56baeb2f2e0fd",
+        "message": "Merge pull request #1 from Len-PGH/migrate/signalwire-sdk-v4"
+      },
+      "duration": "2m 11s",
+      "url": "https://cabby.signalwire.io",
+      "note": "",
+      "workflow": {
+        "run_id": "52975186836",
+        "run_url": "https://github.com/signalwire-demos/cabby/actions/runs/52975186836"
+      },
+      "metadata": {}
+    },
+    {
       "id": "audit-1798724216-9770e6",
       "timestamp": "2026-12-31T13:36:56Z",
       "action": "deploy",
@@ -12437,8 +12460,8 @@
     }
   ],
   "stats": {
-    "total_deploys": 469,
-    "successful": 353,
+    "total_deploys": 470,
+    "successful": 354,
     "failed": 116
   }
 }

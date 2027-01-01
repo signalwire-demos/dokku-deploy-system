@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-27T03:47:01Z",
+  "timestamp": "2027-01-01T04:12:41Z",
   "period": "weekly",
   "hours": 168,
   "apps": [
@@ -49,22 +49,6 @@
         "memory": 0.840,
         "storage": 0,
         "total": 4.200
-      }
-    },
-    {
-      "name": "bobbystable-pr-4",
-      "environment": "preview",
-      "resources": {
-        "cpu": 0.5,
-        "memory_gb": 0.25,
-        "storage_gb": 0,
-        "instances": 1
-      },
-      "costs": {
-        "cpu": 0.84,
-        "memory": 0.210,
-        "storage": 0,
-        "total": 1.050
       }
     },
     {
@@ -132,6 +116,22 @@
       }
     },
     {
+      "name": "dental",
+      "environment": "production",
+      "resources": {
+        "cpu": 2,
+        "memory_gb": 1,
+        "storage_gb": 0,
+        "instances": 1
+      },
+      "costs": {
+        "cpu": 3.36,
+        "memory": 0.840,
+        "storage": 0,
+        "total": 4.200
+      }
+    },
+    {
       "name": "example",
       "environment": "production",
       "resources": {
@@ -161,6 +161,22 @@
         "memory": 0.210,
         "storage": 0,
         "total": 1.050
+      }
+    },
+    {
+      "name": "ginospizza",
+      "environment": "production",
+      "resources": {
+        "cpu": 2,
+        "memory_gb": 1,
+        "storage_gb": 0,
+        "instances": 1
+      },
+      "costs": {
+        "cpu": 3.36,
+        "memory": 0.840,
+        "storage": 0,
+        "total": 4.200
       }
     },
     {
@@ -196,7 +212,7 @@
       }
     },
     {
-      "name": "holyguacamole-pr-7",
+      "name": "housecall-pr-2",
       "environment": "preview",
       "resources": {
         "cpu": 0.5,
@@ -309,10 +325,10 @@
     }
   ],
   "totals": {
-    "cpu": 25.5,
-    "memory_gb": 12.75,
+    "cpu": 29.0,
+    "memory_gb": 14.50,
     "storage_gb": 0,
-    "cost": 53.550
+    "cost": 60.900
   },
   "rates": {
     "cpu_per_hour": 0.01,
